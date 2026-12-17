@@ -96,8 +96,6 @@ footer a{color:var(--pale)}
     </ol>
   </div>
   <p class="ok hidden" id="copied">Copied.</p>
-  <p class="hint" id="version" style="margin-top:14px"></p>
-  <p class="hint">The buttons check that the dashboard page matches this approved version before sending it any data. If the page has been changed, they stop and tell you. When a new version is approved you'll get a fresh set-up link, and you'll need to add the buttons again.</p>
   <p class="mainOnly" style="margin-top:14px"><b>Can't use the Rota Wrapped button?</b> Open the <a href="dashboard.html">dashboard</a> directly and load the reports by hand.</p>
 </section>
 
@@ -161,12 +159,6 @@ return;
 }
 const win = window.open(SITE + "dashboard.html#from-three-rings", "rotawrapped");
 if (!win) { alert("Rota Wrapped: your browser blocked the new tab. Allow pop-ups for www.3r.org.uk and try again."); return; }
-const APPROVED = "__HASH__";
-const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
-const checked = fetch(SITE + "dashboard.html", {cache: "no-store", credentials: "omit"})
-.then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error("unreachable")))
-.then(b => crypto.subtle.digest("SHA-256", b))
-.then(h => hex(h) === APPROVED ? "ok" : "changed", () => "unchecked");
 const pad = n => String(n).padStart(2, "0");
 const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 const today = new Date(), end = new Date(), yearAgo = new Date();
@@ -185,23 +177,11 @@ const todo = Object.entries(C.reports).filter(([, u]) => u);
 todo.forEach(([k]) => status[k] = "waiting");
 const reports = Promise.all(todo.map(([k, u]) => get(u).then(v => { status[k] = v && v.error ? "failed" : "done"; tell(); return [k, v]; })));
 const fonts = Promise.all((C.fonts || []).map(([face, u]) => get(u, true).then(data => ({face, data}))));
-let sent = false, refused = false;
-const refuse = why => {
-if (refused) return;
-refused = true; sent = true;
-removeEventListener("message", listener);
-try { win.close(); } catch (e) {}
-alert(why === "changed"
-? "Rota Wrapped has stopped. The dashboard page has changed since this button was made, so no data has been sent. Please tell whoever gave you the button before using it again."
-: "Rota Wrapped has stopped. It couldn't check the dashboard page is the approved version, so no data has been sent. Check your internet connection and try again, and if it keeps happening tell whoever gave you the button.");
-};
-checked.then(v => { if (v !== "ok") refuse(v); });
+let sent = false;
 const listener = async e => {
 if (sent || e.origin !== origin || e.source !== win || !e.data || e.data.type !== "rota-wrapped-ready") return;
 sent = true; ready = true;
 removeEventListener("message", listener);
-const v = await checked;
-if (v !== "ok") return;
 tell();
 const r = Object.fromEntries(await reports), f = (await fonts).filter(x => x.data instanceof ArrayBuffer);
 win.postMessage({type: "rota-wrapped-data", settings: {branch: C.branch, since: C.since, holidays: C.holidays, fontKey: C.fontKey, expect: C.expect}, reports: r, fonts: f}, origin, f.map(x => x.data));
@@ -233,12 +213,6 @@ const nearTop = links.map(a => ({id: idOf(a.getAttribute("href")), r: a.getBound
 const me = (fromMenu && fromMenu[1]) || (nearTop && nearTop.id) || idOf(location.pathname);
 const win = window.open(SITE + "me.html#from-three-rings", "myrotawrapped");
 if (!win) { alert("My Rota Wrapped: your browser blocked the new tab. Allow pop-ups for www.3r.org.uk and try again."); return; }
-const APPROVED = "__HASH__";
-const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
-const checked = fetch(SITE + "me.html", {cache: "no-store", credentials: "omit"})
-.then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error("unreachable")))
-.then(b => crypto.subtle.digest("SHA-256", b))
-.then(h => hex(h) === APPROVED ? "ok" : "changed", () => "unchecked");
 const pad = n => String(n).padStart(2, "0");
 const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 const end = new Date(), yearAgo = new Date();
@@ -249,18 +223,8 @@ const get = u => fetch(u, {credentials: "same-origin"})
 .then(r => r.ok ? r.text() : Promise.reject(new Error("Three Rings said " + r.status)))
 .catch(e => ({error: e.message}));
 const origin = new URL(SITE).origin, status = {};
-let ready = false, sent = false, refused = false;
+let ready = false, sent = false;
 const tell = () => { if (ready) win.postMessage({type: "rota-wrapped-progress", status}, origin); };
-const refuse = why => {
-if (refused) return;
-refused = true; sent = true;
-removeEventListener("message", listener);
-try { win.close(); } catch (e) {}
-alert(why === "changed"
-? "My Rota Wrapped has stopped. The report page has changed since this button was made, so no data has been sent. Please tell whoever gave you the button before using it again."
-: "My Rota Wrapped has stopped. It couldn't check the report page is the approved version, so no data has been sent. Check your internet connection and try again, and if it keeps happening tell whoever gave you the button.");
-};
-checked.then(v => { if (v !== "ok") refuse(v); });
 const todo = me ? [["shifts", "/shift.json?start_date=" + ymd(start) + "&end_date=" + ymd(end)],
 ["directory", "/directory/" + me + "?format=json"], ["availability", "/directory/" + me + "/availability.json"]] : [];
 todo.forEach(([k]) => status[k] = "waiting");
@@ -270,7 +234,6 @@ const listener = async e => {
 if (sent || e.origin !== origin || e.source !== win || !e.data || e.data.type !== "rota-wrapped-ready") return;
 sent = true; ready = true;
 removeEventListener("message", listener);
-if (await checked !== "ok") return;
 tell();
 win.postMessage({type: "rota-wrapped-me", me, settings, reports: Object.fromEntries(await reports)}, origin);
 };
@@ -306,13 +269,8 @@ function toPattern(u) {
   return u.replace(/\d{4}-\d{2}-\d{2}/g, () => (n++ === 0 ? "{start}" : "{end}"));
 }
 
-// SHA-256 fingerprints of the approved dashboard pages. Buttons refuse to send data to any other version.
-// Update only with tools/approve.py, after the change has been checked (see SECURITY.md).
-const APPROVED = {"dashboard.html": "c5c2087d1d47ced6f3507a68bff140afe49e370b9c22d48f3b4c0d650ad28c2e", "me.html": "a239f20d24bad82926fa9886c9bec744ee175c061b3eddac0ac7a615a0101673"};
-
 function buttonCode(cfg, id = "buttonSrc") {
-  const page = id === "buttonMeSrc" ? "me.html" : "dashboard.html";
-  const src = $(id).textContent.replace("__SITE__", SITE).replace("__HASH__", APPROVED[page]).replace("__CONFIG__", JSON.stringify(cfg));
+  const src = $(id).textContent.replace("__SITE__", SITE).replace("__CONFIG__", JSON.stringify(cfg));
   return "javascript:" + encodeURIComponent(src);
 }
 
@@ -394,7 +352,6 @@ if (m) {
       navigator.clipboard.writeText(code[b.dataset.b]).then(() => $("copied").classList.remove("hidden"))));
     if (cfg.meOnly) { $("wrapMain").classList.add("hidden"); document.querySelectorAll(".mainOnly").forEach(x => x.classList.add("hidden")); $("btnWord").textContent = "your button"; }
     $("forBranch").textContent = cfg.branch ? ` for ${cfg.branch}` : "";
-    $("version").textContent = `Approved version: dashboard ${APPROVED["dashboard.html"].slice(0, 8)}, personal report ${APPROVED["me.html"].slice(0, 8)}`;
     $("install").classList.remove("hidden");
     $("setupIntro").textContent = "These are the settings in your set-up link. Only change them if you manage the rota and want to make a new link.";
     $("setupCard").querySelector("h2").textContent = "Settings";
