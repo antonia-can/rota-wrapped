@@ -133,6 +133,7 @@ h3{font-size:22px;font-weight:700;margin-bottom:12px}
 .pct{font-weight:700;font-size:21px;text-align:right}
 .days{font-weight:700;font-size:23px;color:var(--orange);text-align:right}
 .meta{grid-column:1/-1;font-size:15px}
+.tag.back{display:inline-block;background:var(--teal)}
 .next{display:inline-block;margin-left:10px;font-weight:700;background:var(--primary);color:var(--navy);padding:2px 9px;font-size:13px}
 .next.none{background:rgba(0,68,85,.12)}
 .empty{font-size:22px;font-weight:700}
@@ -436,7 +437,7 @@ const CFG = {
   include: ["listening"],
   exclude: ["leader", "support", "training", "admin", "outreach", "meeting"],
   nightWords: ["overnight", "night"], nightMinHours: 5,
-  minDays: 14, watch: 0.5, inactiveDays: 30, recentReturn: 30, trendDays: 28, nightMonths: 3, trainingDays: 183,
+  minDays: 14, watch: 0.5, inactiveDays: 30, recentReturn: 30, trendDays: 28, nightMonths: 3, trainingDays: 183, backTag: 92,
   // "doing a lot": any one of these puts someone on the list
   highPct: 2, highNightsPer4Weeks: 2, highNightsMin: 3, highWeek: 5, highLead: 4
 };
@@ -709,6 +710,9 @@ function analyse(people, shifts, ws, today, match) {
       const rec = v.leave.map(p => p[1]).filter(b => b != null && b < today && b >= today - CFG.recentReturn);
       if (rec.length) { v.returned = Math.max(...rec); returned.push(v); }
     }
+    // came back from leave in the last 3 months: shown beside their name on the check-in list
+    const ends = v.onLeave ? [] : v.leave.map(p => p[1]).filter(b => b != null && b < today && b >= today - CFG.backTag && b >= own);
+    v.backFrom = ends.length ? Math.max(...ends) : null;
     const ref = v.last ?? own, gap = today - ref;
     v.activeGap = Math.max(gap - (gap > 0 ? leaveDays(v.leave, ref + 1, today) : 0), 0);
     if (v.activeDays < CFG.minDays) { tooNew.push(v); continue; }
@@ -812,17 +816,19 @@ function personRows(list, kind, today) {
     const nxt = v.next != null ? `<span class="next">Booked ${short(v.next)}</span>` : '<span class="next none">Nothing booked</span>';
     if (kind === "watch") {
       const night = v.exempt ? "" : ` · ${nightsText(v.overnight)}`;
-      const lv = v.leaveDays ? ` · ${v.leaveDays} days on leave taken out` : "";
-      const from = v.started != null && v.started > v.periodFrom ? ` · counted from ${v.started !== v.mentoredEnd && !DEMO ? "join date, " : ""}${short(v.started)}`
-        : v.started == null && !DEMO ? " · no join or End of Mentor Training date in the Directory" : "";
+      const lv = v.leaveDays ? ` · ${v.leaveDays} ${plural(v.leaveDays, "day", "days")} on leave since ${short(Math.max(v.periodFrom, v.started ?? v.periodFrom))} taken out` : "";
+      // everyone's row says when they're measured from, and why
+      const from = v.started != null && v.started > v.periodFrom
+        ? `Measured from <b>${short(v.started)}</b>${DEMO ? "" : v.started === v.mentoredEnd ? ", end of mentor training" : ", join date"}`
+        : `Measured from <b>${short(v.periodFrom)}</b>, start of this report${v.started == null && !DEMO ? " (no join or End of Mentor Training date in the Directory)" : ""}`;
       const t = v.trend, p = x => Math.round(x * 100) + "%", known = t.dir !== "unknown", any = list.some(x => x.trend.dir !== "unknown");
       const head = any && (!i || list[i - 1].trend.dir !== t.dir) ? `<li class="tgrp">${TREND[t.dir][0]} ${TREND[t.dir][1]}</li>` : "";
       const trend = known ? `<div class="trend">${t.was >= CFG.watch ? "New to this list. " : ""}Last four weeks: <b>${t.shifts || "no"} ${plural(t.shifts, "shift", "shifts")}, ${p(t.recent)}</b> of contribution. Before that: ${p(t.was)}.</div>`
         : t.recent != null && any ? `<div class="trend">Last four weeks: <b>${t.shifts || "no"} ${plural(t.shifts, "shift", "shifts")}, ${p(t.recent)}</b> of contribution. Too new to compare.</div>` : "";
-      return `${head}<li class="${any ? "tr-" + t.dir : ""}"><div class="who">${name}${tag}</div>
+      return `${head}<li class="${any ? "tr-" + t.dir : ""}"><div class="who">${name}${tag}${v.backFrom != null ? `<span class="tag back">Back from leave ${short(v.backFrom)}</span>` : ""}</div>
         <div class="bar"><span style="width:${Math.min(v.pct, 1) * 100}%"></span></div>
         <div class="pct">${Math.floor(v.pct * 100)}%</div>
-        <div class="meta">${Math.round(v.hours)} of ${Math.round(v.expHours)} hours · ${v.day} ${plural(v.day, "day shift", "day shifts")}${night}${lv}${from} · last shift ${fmtDate(v.last)} ${nxt}</div>${trend}</li>`;
+        <div class="meta">${Math.round(v.hours)} of ${Math.round(v.expHours)} hours · ${v.day} ${plural(v.day, "day shift", "day shifts")}${night}${lv} · last shift ${fmtDate(v.last)} ${nxt}</div><div class="trend">${from}.</div>${trend}</li>`;
     }
     if (kind === "high") {
       const lead = v.leadRate ? ` · also leads about ${v.leadRate.toFixed(1)} a week` : "";
@@ -899,7 +905,12 @@ function render(r, ws, today, demo) {
   const distHtml = r.dist.map(([l, c], i) => `<div class="col"><div class="count">${c}</div>
     <div class="pillar b${i}" style="height:${Math.max(c / maxb * 100, 3)}%"></div><div class="lab">${l}</div></div>`).join("");
   const below = r.dist[0][1] + r.dist[1][1], mid = r.dist[2][1] + r.dist[3][1], top = r.dist[4][1];
-  const tot = Math.max(below + mid + top, 1), c1 = top / tot * 100, c2 = (top + mid) / tot * 100;
+  // the circle shows the same five groups as the bars, in the same colours, from 100%+ round to under 25%
+  const tot = Math.max(below + mid + top, 1), bandCol = ["--orange", "--yellow", "--pale", "--green", "--primary"];
+  const bandText = ["under 25%", "at 25–49%", "at 50–74%", "at 75–99%", "at 100% or more"];
+  let turned = 0;
+  const slices = r.dist.map(([, c], i) => ({c, i})).reverse().map(({c, i}) => { const from = turned; turned += c / tot * 100; return `var(${bandCol[i]}) ${from.toFixed(3)}% ${turned.toFixed(3)}%`; }).join(", ");
+  const legendHtml = r.dist.map(([, c], i) => `<li><i style="background:var(${bandCol[i]})"></i>${c} ${bandText[i]}</li>`).reverse().join("");
   const mw = r.month.weeks;
   const maxw = Math.max(1, ...mw.map(([, w]) => w.open + w.closed));
   const weeklyHtml = mw.map(([wk, w]) => { const [, m, d] = parts(wk);
@@ -944,11 +955,9 @@ ${renderHard(r.hard, ws, today)}
   <p class="kicker">Contribution</p>
   <h2><span class="hl">${meetingPct}%</span> of the branch are meeting their full contribution</h2>
   <div class="split">
-    <div class="donut" style="background:conic-gradient(var(--primary) 0 ${c1}%, var(--pale) ${c1}% ${c2}%, var(--yellow) ${c2}% 100%)"><div><b>${n}</b><span>assessed</span></div></div>
+    <div class="donut" style="background:conic-gradient(${slices})"><div><b>${n}</b><span>assessed</span></div></div>
     <ul class="legend">
-      <li><i style="background:var(--primary)"></i>${top} at 100% or more</li>
-      <li><i style="background:var(--pale)"></i>${mid} between 50% and 99%</li>
-      <li><i style="background:var(--yellow)"></i>${below} below 50%</li>
+      ${legendHtml}
     </ul>
   </div>
   <div class="dist">${distHtml}</div>
