@@ -1,6 +1,6 @@
 # Security and changes
 
-Rota Wrapped holds no branch or volunteer data. The risk it carries is in its code: the dashboard pages receive Three Rings data from a logged-in session, so a harmful change to those pages could misuse that data. These rules control that risk.
+Our Rota Roundup holds no branch or volunteer data. The risk it carries is in its code: the dashboard pages receive Three Rings data from a logged-in session, so a harmful change to those pages could misuse that data. These rules control that risk.
 
 ## How the code is protected
 

@@ -3,7 +3,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rota Wrapped</title>
+<title>Our Rota Roundup</title>
 <style>
 
 
@@ -72,6 +72,15 @@ h3{font-size:22px;font-weight:700;margin-bottom:12px}
 
 .watch-card{background:var(--yellow);color:var(--navy)}
 .watch-card .kicker{background:var(--navy);color:var(--white)}
+.tsum{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0}
+.tsum div{background:var(--white);border-radius:4px;padding:10px 18px 12px;min-width:140px;border-top:6px solid var(--petrol)}
+.tsum b{display:block;font-size:30px;line-height:1.15}.tsum i{font-style:normal}.tsum span{font-size:15px}
+.tsum .tr-down{border-top-color:var(--orange)}.tsum .tr-up{border-top-color:var(--green)}.tsum .tr-unknown{border-top-color:#9bb0b5}
+.tnote{font-size:15px;margin:10px 0 0}.toff{font-size:16px;background:var(--white);border-left:5px solid var(--green);border-radius:4px;padding:10px 14px;margin:12px 0 0}
+.watch-card .people{margin-top:16px}
+.people li.tgrp{display:block;background:none;padding:8px 0 0;font-weight:700;font-size:18px}
+.people li.tr-down{border-left:5px solid var(--orange)}.people li.tr-same{border-left:5px solid var(--petrol)}.people li.tr-up{border-left:5px solid var(--green)}.people li.tr-unknown{border-left:5px solid #9bb0b5}
+.people .trend{grid-column:1/-1;font-size:15px}
 .inactive-card{background:var(--white);color:var(--navy)}
 .inactive-card .kicker{background:var(--orange);color:var(--white)}
 .people{list-style:none;display:grid;gap:10px;max-height:58vh;overflow:auto;padding-right:4px}
@@ -104,12 +113,12 @@ h3{font-size:22px;font-weight:700;margin-bottom:12px}
 .notes:empty::before{content:attr(data-placeholder);opacity:.5}
 .foot-note{font-size:13px;opacity:.75}
 @media print{.no-print{display:none}.notes{border:0;padding:0}.notes:empty{display:none}.trends-card,.trends-gaps,.notes-card{break-inside:avoid}}
-.prob-card{background:var(--orange);color:var(--white)}
+.prob-card{background:var(--orange);color:var(--white);min-height:0}
 .prob-card .kicker{background:var(--navy);color:var(--white)}
 .prob-card .slotlist li{color:var(--navy);border-left-color:var(--navy)}
 .prob-card h3{margin:14px 0 8px}
-.prob-card.prob-none{background:var(--white);color:var(--navy);padding-top:24px;padding-bottom:24px}
-.prob-card.prob-none .lead{font-size:20px;margin:6px 0 0}
+.prob-card.prob-none{background:var(--white);color:var(--navy);padding:14px 40px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 18px;scroll-snap-align:none}
+.prob-card.prob-none p{font-size:16px;margin:0}
 .high-card{background:var(--petrol);color:var(--white)}
 .high-card .kicker{background:var(--yellow);color:var(--navy)}
 .high-card .people li{background:var(--white);color:var(--navy);border-left:5px solid var(--yellow)}
@@ -135,6 +144,8 @@ h3{font-size:22px;font-weight:700;margin-bottom:12px}
 .returned{margin-top:18px;font-size:16px;background:var(--pale);padding:12px 16px;border-radius:4px;max-width:720px}
 .nights{background:linear-gradient(160deg,var(--petrol),var(--navy) 70%)}
 .nights .big{color:var(--primary)}
+.nights h3{margin:34px 0 6px;font-size:26px}.nights h4{margin:18px 0 8px;font-size:17px}
+.nights .slotlist{max-height:none}.nights .slotlist li{color:var(--navy);border-left-color:var(--yellow)}
 .moon{position:absolute;right:60px;top:60px;width:120px;height:120px;border-radius:50%;box-shadow:-26px 14px 0 0 var(--yellow);transform:rotate(-10deg)}
 
 .method{background:var(--paper);color:var(--navy);min-height:auto;font-size:16px;line-height:1.55}
@@ -194,7 +205,7 @@ table.review input[type=date]{font:inherit;font-size:13px;padding:3px;border:1px
 .btn.secondary{background:var(--paper);color:var(--navy);border:1px solid var(--pale);font-size:15px;padding:10px 16px}
 .toolbar{position:sticky;top:0;z-index:6;display:flex;gap:10px;justify-content:flex-end;padding:10px 16px;background:var(--navy)}
 .hidden{display:none!important}
-/* noticeboard poster: A4 portrait */
+/* office board poster: A4 portrait */
 .board{background:var(--white);color:var(--navy);border-radius:6px;padding:30px 34px;max-width:794px;margin:0 auto 16px}
 .bd-head{display:flex;gap:22px;align-items:flex-start;border-bottom:6px solid var(--primary);padding-bottom:18px;margin-bottom:18px}
 .bd-head img{height:54px;flex:0 0 auto}
@@ -210,16 +221,6 @@ table.review input[type=date]{font:inherit;font-size:13px;padding:3px;border:1px
 .bd-yellow{background:var(--yellow);color:var(--navy)}
 .bd-green{background:var(--primary);color:var(--navy)}.bd-teal{background:var(--teal);color:var(--white)}
 .bd-navy{background:var(--navy);color:var(--white)}.bd-pale{background:var(--pale);color:var(--navy)}
-.bd-line{font-size:18px;margin:4px 0 18px}
-.bd-ask{background:var(--yellow);border-radius:6px;padding:18px 22px}
-.bd-ask h2{font-size:28px;line-height:1.1;margin-bottom:4px}
-.bd-sub{font-size:15px;margin-bottom:12px}
-.bd-needs{list-style:none;display:grid;gap:6px}
-.bd-needs li{background:rgba(255,255,255,.7);border-radius:4px;padding:7px 12px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
-.bd-needs li b{min-width:92px;font-size:16px}
-.bd-night{font-weight:700;color:var(--petrol)}
-.bd-more,.bd-lead{font-size:15px;margin-top:10px}
-.bd-full{font-size:20px;font-weight:700}
 .bd-foot{margin-top:16px;font-size:17px;font-weight:700;color:var(--petrol);text-align:center}
 .of-three{grid-template-columns:repeat(3,1fr)}
 .of-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
@@ -228,6 +229,7 @@ table.review input[type=date]{font:inherit;font-size:13px;padding:3px;border:1px
 .of-card p{font-size:15px}
 .of-petrol,.of-teal{display:flex;gap:14px;align-items:center;color:var(--white)}
 .of-petrol{background:var(--petrol)}.of-teal{background:var(--teal)}
+.of-num{font-size:76px;line-height:1;letter-spacing:-.03em;color:var(--primary);flex:0 0 auto}
 .of-ring{width:108px;height:108px;flex:0 0 auto}
 .of-ring text{fill:#fff;font-size:28px;font-weight:700;font-family:inherit}
 .of-white{border:3px solid var(--primary)}.of-yellow{background:var(--yellow)}
@@ -332,7 +334,6 @@ body.hide-names .anon-only{display:block}
   <button class="btn secondary tab on" id="tabListen">Listeners</button>
   <button class="btn secondary tab" id="tabLead">Leaders</button>
   <button class="btn secondary tab" id="tabTrends">Trends</button>
-  <button class="btn secondary tab" id="tabBoard">Noticeboard</button>
   <button class="btn secondary tab" id="tabOffice">Office board</button>
   <button class="btn secondary" id="namesBtn">Hide leader names</button>
   <button class="btn secondary" id="printBtn">Print or save as PDF</button>
@@ -347,7 +348,7 @@ body.hide-names .anon-only{display:block}
     <p id="fbNote">Don't close this tab or the Three Rings tab. Your report will appear here on its own.</p></div>
   <div id="buttonProblems"></div>
   <img class="logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjU5IiB2aWV3Qm94PSIwIDAgMjIwIDU5Ij4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcC0wIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDAgMC4wNzAzMTI1IEwgMjE5LjI0NjA5NCAwLjA3MDMxMjUgTCAyMTkuMjQ2MDk0IDU4LjUxMTcxOSBMIDAgNTguNTExNzE5IFogTSAwIDAuMDcwMzEyNSAiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0wKSI+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDUxLjc2NTQ0MiUsIDc0LjExODA0MiUsIDAlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDIxLjAzOTA2MiAwLjA3MDMxMjUgTCAyMS4wMzkwNjIgOS4xMjEwOTQgQyAyMS4wMzkwNjIgMTAuMTA5Mzc1IDIwLjIzODI4MSAxMC45MTAxNTYgMTkuMjUgMTAuOTEwMTU2IEMgMTguMjYxNzE5IDEwLjkxMDE1NiAxNy40NTcwMzEgMTAuMTA5Mzc1IDE3LjQ1NzAzMSA5LjEyMTA5NCBMIDE3LjQ1NzAzMSAwLjA3MDMxMjUgTCAtMC4wMjM0Mzc1IDAuMDcwMzEyNSBMIC0wLjAyMzQzNzUgNTguNTExNzE5IEwgMTk4LjE1NjI1IDU4LjUxMTcxOSBMIDE5OC4xNTYyNSA0OS40NDkyMTkgQyAxOTguMTU2MjUgNDguNDYwOTM4IDE5OC45NTcwMzEgNDcuNjU2MjUgMTk5Ljk0NTMxMiA0Ny42NTYyNSBDIDIwMC45MzM1OTQgNDcuNjU2MjUgMjAxLjczODI4MSA0OC40NjA5MzggMjAxLjczODI4MSA0OS40NDkyMTkgTCAyMDEuNzM4MjgxIDU4LjUxMTcxOSBMIDIxOS4yNDYwOTQgNTguNTExNzE5IEwgMjE5LjI0NjA5NCAwLjA3MDMxMjUgWiBNIDIxLjAzOTA2MiAwLjA3MDMxMjUgIi8+CjwvZz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAxMTQuMTE3MTg4IDI1LjEzMjgxMiBDIDExNC4xMTcxODggMjcuNDEwMTU2IDExMi42OTE0MDYgMjguNDc2NTYyIDEwOS43NjU2MjUgMjguNDc2NTYyIEwgMTA3LjExNzE4OCAyOC40NzY1NjIgTCAxMDcuMTE3MTg4IDIxLjc5Mjk2OSBMIDEwOS43NjU2MjUgMjEuNzkyOTY5IEMgMTEyLjY5MTQwNiAyMS43OTI5NjkgMTE0LjExNzE4OCAyMi44NTkzNzUgMTE0LjExNzE4OCAyNS4xMzI4MTIgTSAxMTQuODI0MjE5IDMxLjE0ODQzOCBDIDExNi40OTIxODggMzAuNjUyMzQ0IDExNy4zMDQ2ODggMjkuNTc0MjE5IDExNy45MjE4NzUgMjguNTc0MjE5IEMgMTE4LjU2NjQwNiAyNy41MjM0MzggMTE4Ljg4MjgxMiAyNi40MTc5NjkgMTE4Ljg4MjgxMiAyNS4xMDU0NjkgQyAxMTguODgyODEyIDIyLjg5NDUzMSAxMTguMTM2NzE5IDIxLjE2NDA2MiAxMTYuNjcxODc1IDE5Ljg5ODQzOCBDIDExNS4yMDcwMzEgMTguNjM2NzE5IDExMy4xNzk2ODggMTcuOTk2MDk0IDExMC42NDA2MjUgMTcuOTk2MDk0IEwgMTA0LjE0MDYyNSAxNy45OTYwOTQgQyAxMDMuMTI4OTA2IDE3Ljk5NjA5NCAxMDIuMzc4OTA2IDE4LjczODI4MSAxMDIuMzk0NTMxIDE5Ljc1IEwgMTAyLjM5NDUzMSA0MC4yMzgyODEgTCAxMDcuMTE3MTg4IDQwLjIzODI4MSBMIDEwNy4xMTcxODggMzIuMjg5MDYyIEwgMTA5LjY2MDE1NiAzMi4yODkwNjIgQyAxMDkuODUxNTYyIDMyLjI4OTA2MiAxMTAuMjAzMTI1IDMyLjI4NTE1NiAxMTAuNDg0Mzc1IDMyLjI2MTcxOSBMIDExNS4zMzU5MzggNDAuMjM4MjgxIEwgMTIwLjU2MjUgNDAuMjM4MjgxIFogTSAxMTQuODI0MjE5IDMxLjE0ODQzOCAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAxMjQuNTU0Njg4IDE4IEMgMTIzLjUzOTA2MiAxOCAxMjIuNzkyOTY5IDE4LjczODI4MSAxMjIuODA4NTk0IDE5Ljc1IEwgMTIyLjgwODU5NCA0MC4yMzgyODEgTCAxMjcuNTM1MTU2IDQwLjIzODI4MSBMIDEyNy41MzUxNTYgMTcuOTk2MDk0IFogTSAxMjQuNTU0Njg4IDE4ICIvPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDE3My42NTYyNSAxNy45OTYwOTQgTCAxNzEuMDkzNzUgMTcuOTk2MDk0IEMgMTcwLjA4MjAzMSAxNy45OTYwOTQgMTY5LjMzNTkzOCAxOC43MzgyODEgMTY5LjM0NzY1NiAxOS43NSBMIDE2OS4zNDc2NTYgNDAuMjM4MjgxIEwgMTczLjg0NzY1NiA0MC4yMzgyODEgTCAxNzMuODQ3NjU2IDI1LjU4OTg0NCBMIDE4NS4xMTMyODEgNDAuMjM4MjgxIEwgMTg5LjI0MjE4OCA0MC4yMzgyODEgTCAxODkuMjQyMTg4IDE3Ljk5NjA5NCBMIDE4NC43MzgyODEgMTguMDA3ODEyIEwgMTg0LjczODI4MSAzMi40NDkyMTkgWiBNIDE3My42NTYyNSAxNy45OTYwOTQgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gMTQ4LjMxMjUgMTcuOTk2MDk0IEwgMTMxLjYwNTQ2OSAxOCBDIDEzMC41OTM3NSAxOCAxMjkuODQ3NjU2IDE4LjczODI4MSAxMjkuODU5Mzc1IDE5Ljc1IEwgMTI5Ljg1OTM3NSAyMS45Mzc1IEwgMTM2LjY1MjM0NCAyMS45Mzc1IEwgMTM2LjY1MjM0NCA0MC4yMzgyODEgTCAxNDEuMzc4OTA2IDQwLjIzODI4MSBMIDE0MS4zNzg5MDYgMjEuOTM3NSBMIDE0OC4zMTI1IDIxLjkzNzUgWiBNIDE0OC4zMTI1IDE3Ljk5NjA5NCAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSA2Mi4xNjQwNjIgMzMuNzI2NTYyIEMgNjIuNTc4MTI1IDM0LjM0NzY1NiA2My4xNzk2ODggMzQuOTE0MDYyIDY0LjA1ODU5NCAzNC45MTQwNjIgQyA2NC45NDE0MDYgMzQuOTE0MDYyIDY1LjU0Mjk2OSAzNC4zNTE1NjIgNjUuOTU3MDMxIDMzLjcyNjU2MiBMIDcxLjM3ODkwNiAyNS41MjczNDQgTCA3MS4zNzg5MDYgNDAuMjM4MjgxIEwgNzUuOTIxODc1IDQwLjIzODI4MSBMIDc1LjkyMTg3NSAxOCBMIDcxLjI2OTUzMSAxOCBMIDY0LjE1MjM0NCAyOC43MTg3NSBMIDU3LjA1MDc4MSAxOCBMIDUzLjk5NjA5NCAxOCBDIDUyLjk4MDQ2OSAxOCA1Mi4yMzQzNzUgMTguNzM0Mzc1IDUyLjI1IDE5Ljc1IEwgNTIuMjUgNDAuMjM4MjgxIEwgNTYuNzI2NTYyIDQwLjIzODI4MSBMIDU2LjcyNjU2MiAyNS41MjczNDQgWiBNIDYyLjE2NDA2MiAzMy43MjY1NjIgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gMTAuOTMzNTk0IDM4Ljg0Mzc1IEMgMTMuMTQ4NDM4IDQwLjQ4NDM3NSAxNi4wODU5MzggNDEuMTE3MTg4IDE4Ljc0NjA5NCA0MS4xMTcxODggQyAyMS40MTAxNTYgNDEuMTE3MTg4IDIzLjUwMzkwNiA0MC40Njg3NSAyNS4wNTQ2ODggMzkuMjY1NjI1IEMgMjYuNjIxMDk0IDM4LjA1MDc4MSAyNy40MjU3ODEgMzYuMzY3MTg4IDI3LjQ5MjE4OCAzNC4yNjE3MTkgQyAyNy41NTA3ODEgMzIuNTA3ODEyIDI3LjA5NzY1NiAzMC44NTE1NjIgMjUuNTI3MzQ0IDI5LjQ4NDM3NSBDIDI0LjU0Mjk2OSAyOC42Mjg5MDYgMjMuMDc0MjE5IDI4LjAzMTI1IDIxLjExNzE4OCAyNy4zMjQyMTkgQyAyMC4yNjk1MzEgMjcuMDE5NTMxIDE4LjMwODU5NCAyNi4zNTU0NjkgMTcuNzYxNzE5IDI2LjA4NTkzOCBDIDE3LjIzNDM3NSAyNS44MjQyMTkgMTYuMzUxNTYyIDI1LjEwNTQ2OSAxNi4zNjMyODEgMjMuOTg4MjgxIEMgMTYuMzc1IDIyLjU0Mjk2OSAxNy43MjI2NTYgMjEuNTI3MzQ0IDE5Ljk1MzEyNSAyMS41MjczNDQgQyAyMi4wNzgxMjUgMjEuNTI3MzQ0IDI0LjE2NDA2MiAyMi4xNDg0MzggMjUuODU5Mzc1IDIzLjQwNjI1IEwgMjYuNDY4NzUgMjEuODc1IEMgMjYuODE2NDA2IDIwLjkxNzk2OSAyNy4wMjczNDQgMjAuMTAxNTYyIDI2LjcyNjU2MiAxOS41MjM0MzggQyAyNi4zMjgxMjUgMTguNzQyMTg4IDI0LjczNDM3NSAxOC4xNzU3ODEgMjMuNTM1MTU2IDE3Ljg3ODkwNiBDIDIyLjMzNTkzOCAxNy41ODIwMzEgMjEuMjE4NzUgMTcuNDY0ODQ0IDE5Ljg1MTU2MiAxNy40NjQ4NDQgQyAxOC4yMDcwMzEgMTcuNDY0ODQ0IDE2Ljc1MzkwNiAxNy43NDIxODggMTUuNTE5NTMxIDE4LjI4OTA2MiBDIDE0LjI3MzQzOCAxOC44Mzk4NDQgMTMuMzA4NTk0IDE5LjYxNzE4OCAxMi42NDg0MzggMjAuNjAxNTYyIEMgMTEuOTg4MjgxIDIxLjU4MjAzMSAxMS42MDkzNzUgMjIuNzY1NjI1IDExLjU5Mzc1IDI0LjA1MDc4MSBDIDExLjU3ODEyNSAyNS44MzIwMzEgMTIuMTMyODEyIDI3LjI1MzkwNiAxMy4xODc1IDI4LjMzOTg0NCBDIDE0LjIyNjU2MiAyOS40MTc5NjkgMTUuODA4NTk0IDMwLjEwOTM3NSAxOC40MjE4NzUgMzEuMTIxMDk0IEMgMTkuNzM4MjgxIDMxLjYyODkwNiAyMS4yNzM0MzggMzIuMTcxODc1IDIxLjg2NzE4OCAzMi42Mjg5MDYgQyAyMi40NDE0MDYgMzMuMDc0MjE5IDIyLjc1MzkwNiAzMy42NTYyNSAyMi43NDYwOTQgMzQuMzc1IEMgMjIuNzMwNDY5IDM2LjA0Njg3NSAyMS4xNDg0MzggMzcuMDU0Njg4IDE4LjYyODkwNiAzNy4wNTQ2ODggQyAxNi4wODk4NDQgMzcuMDU0Njg4IDEzLjkyOTY4OCAzNi4wNDI5NjkgMTIuNDIxODc1IDM0LjgzNTkzOCBaIE0gMTAuOTMzNTk0IDM4Ljg0Mzc1ICIvPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDE5MS42ODM1OTQgMzguODQzNzUgQyAxOTMuODk0NTMxIDQwLjQ4NDM3NSAxOTYuODMyMDMxIDQxLjExNzE4OCAxOTkuNDkyMTg4IDQxLjExNzE4OCBDIDIwMi4xNjAxNTYgNDEuMTE3MTg4IDIwNC4yNSA0MC40Njg3NSAyMDUuODA0Njg4IDM5LjI2NTYyNSBDIDIwNy4zNjcxODggMzguMDUwNzgxIDIwOC4xNzU3ODEgMzYuMzY3MTg4IDIwOC4yNDIxODggMzQuMjYxNzE5IEMgMjA4LjI5Njg3NSAzMi41MDc4MTIgMjA3Ljg0Mzc1IDMwLjg1MTU2MiAyMDYuMjczNDM4IDI5LjQ4NDM3NSBDIDIwNS4yODkwNjIgMjguNjI4OTA2IDIwMy44MjQyMTkgMjguMDMxMjUgMjAxLjg2MzI4MSAyNy4zMjQyMTkgQyAyMDEuMDE1NjI1IDI3LjAxOTUzMSAxOTkuMDU4NTk0IDI2LjM1NTQ2OSAxOTguNTExNzE5IDI2LjA4NTkzOCBDIDE5Ny45ODA0NjkgMjUuODI0MjE5IDE5Ny4wOTc2NTYgMjUuMTA1NDY5IDE5Ny4xMDkzNzUgMjMuOTg4MjgxIEMgMTk3LjEyNSAyMi41NDI5NjkgMTk4LjQ2ODc1IDIxLjUyNzM0NCAyMDAuNjk5MjE5IDIxLjUyNzM0NCBDIDIwMi44MjgxMjUgMjEuNTI3MzQ0IDIwNC45MTAxNTYgMjIuMTQ4NDM4IDIwNi42MDU0NjkgMjMuNDA2MjUgTCAyMDcuMjE4NzUgMjEuODc1IEMgMjA3LjU2MjUgMjAuOTE3OTY5IDIwNy43NzM0MzggMjAuMTAxNTYyIDIwNy40NzY1NjIgMTkuNTIzNDM4IEMgMjA3LjA3NDIxOSAxOC43NDIxODggMjA1LjQ4MDQ2OSAxOC4xNzU3ODEgMjA0LjI4MTI1IDE3Ljg3ODkwNiBDIDIwMy4wODU5MzggMTcuNTgyMDMxIDIwMS45Njg3NSAxNy40NjQ4NDQgMjAwLjU5NzY1NiAxNy40NjQ4NDQgQyAxOTguOTU3MDMxIDE3LjQ2NDg0NCAxOTcuNSAxNy43NDIxODggMTk2LjI2NTYyNSAxOC4yODkwNjIgQyAxOTUuMDE5NTMxIDE4LjgzOTg0NCAxOTQuMDU0Njg4IDE5LjYxNzE4OCAxOTMuMzk0NTMxIDIwLjYwMTU2MiBDIDE5Mi43MzQzNzUgMjEuNTgyMDMxIDE5Mi4zNTkzNzUgMjIuNzY1NjI1IDE5Mi4zNDM3NSAyNC4wNTA3ODEgQyAxOTIuMzI0MjE5IDI1LjgzMjAzMSAxOTIuODgyODEyIDI3LjI1MzkwNiAxOTMuOTMzNTk0IDI4LjMzOTg0NCBDIDE5NC45NzY1NjIgMjkuNDE3OTY5IDE5Ni41NTQ2ODggMzAuMTA5Mzc1IDE5OS4xNjc5NjkgMzEuMTIxMDk0IEMgMjAwLjQ4NDM3NSAzMS42Mjg5MDYgMjAyLjAxOTUzMSAzMi4xNzE4NzUgMjAyLjYxMzI4MSAzMi42Mjg5MDYgQyAyMDMuMTg3NSAzMy4wNzQyMTkgMjAzLjUwMzkwNiAzMy42NTYyNSAyMDMuNDk2MDk0IDM0LjM3NSBDIDIwMy40NzY1NjIgMzYuMDQ2ODc1IDIwMS44OTg0MzggMzcuMDU0Njg4IDE5OS4zNzUgMzcuMDU0Njg4IEMgMTk2LjgzNTkzOCAzNy4wNTQ2ODggMTk0LjY3NTc4MSAzNi4wNDI5NjkgMTkzLjE2Nzk2OSAzNC44MzU5MzggWiBNIDE5MS42ODM1OTQgMzguODQzNzUgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gMzYuMDc4MTI1IDMwLjg3MTA5NCBMIDM4Ljk5NjA5NCAyMi45MTQwNjIgTCA0MS45MjU3ODEgMzAuODcxMDk0IFogTSA0MS41NzgxMjUgMTcuOTk2MDk0IEwgMzkuNDk2MDk0IDE4IEMgMzcuNTQyOTY5IDE4IDM2LjQ4NDM3NSAxOC41ODk4NDQgMzUuNzEwOTM4IDIwLjUyMzQzOCBMIDI3Ljg4NjcxOSA0MC4yMzgyODEgTCAzMi42NDA2MjUgNDAuMjM4MjgxIEwgMzQuNjQ0NTMxIDM0Ljc3NzM0NCBMIDQzLjM2MzI4MSAzNC43NzczNDQgTCA0NS4zNzUgNDAuMjM4MjgxIEwgNTAuMzkwNjI1IDQwLjIzODI4MSBaIE0gNDEuNTc4MTI1IDE3Ljk5NjA5NCAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSA4NS44NjcxODggMzAuODcxMDk0IEwgODguNzg1MTU2IDIyLjkxNDA2MiBMIDkxLjcxNDg0NCAzMC44NzEwOTQgWiBNIDkxLjM2NzE4OCAxNy45OTYwOTQgTCA4OS4yODUxNTYgMTggQyA4Ny4zMzIwMzEgMTggODYuMjczNDM4IDE4LjU4OTg0NCA4NS41IDIwLjUyMzQzOCBMIDc3LjY3NTc4MSA0MC4yMzgyODEgTCA4Mi40Mjk2ODggNDAuMjM4MjgxIEwgODQuNDMzNTk0IDM0Ljc3NzM0NCBMIDkzLjE1MjM0NCAzNC43NzczNDQgTCA5NS4xNjQwNjIgNDAuMjM4MjgxIEwgMTAwLjE3OTY4OCA0MC4yMzgyODEgWiBNIDkxLjM2NzE4OCAxNy45OTYwOTQgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gMTUyLjkyMTg3NSAzMC44NzEwOTQgTCAxNTUuODM5ODQ0IDIyLjkxNDA2MiBMIDE1OC43Njk1MzEgMzAuODcxMDk0IFogTSAxNTguNDIxODc1IDE3Ljk5NjA5NCBMIDE1Ni4zMzk4NDQgMTggQyAxNTQuMzg2NzE5IDE4IDE1My4zMjgxMjUgMTguNTg5ODQ0IDE1Mi41NTQ2ODggMjAuNTIzNDM4IEwgMTQ0LjczMDQ2OSA0MC4yMzgyODEgTCAxNDkuNDg0Mzc1IDQwLjIzODI4MSBMIDE1MS40ODgyODEgMzQuNzc3MzQ0IEwgMTYwLjIwNzAzMSAzNC43NzczNDQgTCAxNjIuMjIyNjU2IDQwLjIzODI4MSBMIDE2Ny4yMzQzNzUgNDAuMjM4MjgxIFogTSAxNTguNDIxODc1IDE3Ljk5NjA5NCAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAzNi4wNzgxMjUgMzAuODcxMDk0IEwgMzguOTk2MDk0IDIyLjkxNDA2MiBMIDQxLjkyNTc4MSAzMC44NzEwOTQgWiBNIDQxLjU3ODEyNSAxNy45OTYwOTQgTCAzOS40OTYwOTQgMTggQyAzNy41NDI5NjkgMTggMzYuNDg0Mzc1IDE4LjU4OTg0NCAzNS43MTA5MzggMjAuNTIzNDM4IEwgMjcuODg2NzE5IDQwLjIzODI4MSBMIDMyLjY0MDYyNSA0MC4yMzgyODEgTCAzNC42NDQ1MzEgMzQuNzc3MzQ0IEwgNDMuMzYzMjgxIDM0Ljc3NzM0NCBMIDQ1LjM3NSA0MC4yMzgyODEgTCA1MC4zOTA2MjUgNDAuMjM4MjgxIFogTSA0MS41NzgxMjUgMTcuOTk2MDk0ICIvPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDg1Ljg2NzE4OCAzMC44NzEwOTQgTCA4OC43ODUxNTYgMjIuOTE0MDYyIEwgOTEuNzE0ODQ0IDMwLjg3MTA5NCBaIE0gOTEuMzY3MTg4IDE3Ljk5NjA5NCBMIDg5LjI4NTE1NiAxOCBDIDg3LjMzMjAzMSAxOCA4Ni4yNzM0MzggMTguNTg5ODQ0IDg1LjUgMjAuNTIzNDM4IEwgNzcuNjc1NzgxIDQwLjIzODI4MSBMIDgyLjQyOTY4OCA0MC4yMzgyODEgTCA4NC40MzM1OTQgMzQuNzc3MzQ0IEwgOTMuMTUyMzQ0IDM0Ljc3NzM0NCBMIDk1LjE2NDA2MiA0MC4yMzgyODEgTCAxMDAuMTc5Njg4IDQwLjIzODI4MSBaIE0gOTEuMzY3MTg4IDE3Ljk5NjA5NCAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAxNTIuOTIxODc1IDMwLjg3MTA5NCBMIDE1NS44Mzk4NDQgMjIuOTE0MDYyIEwgMTU4Ljc2OTUzMSAzMC44NzEwOTQgWiBNIDE1OC40MjE4NzUgMTcuOTk2MDk0IEwgMTU2LjMzOTg0NCAxOCBDIDE1NC4zODY3MTkgMTggMTUzLjMyODEyNSAxOC41ODk4NDQgMTUyLjU1NDY4OCAyMC41MjM0MzggTCAxNDQuNzMwNDY5IDQwLjIzODI4MSBMIDE0OS40ODQzNzUgNDAuMjM4MjgxIEwgMTUxLjQ4ODI4MSAzNC43NzczNDQgTCAxNjAuMjA3MDMxIDM0Ljc3NzM0NCBMIDE2Mi4yMjI2NTYgNDAuMjM4MjgxIEwgMTY3LjIzNDM3NSA0MC4yMzgyODEgWiBNIDE1OC40MjE4NzUgMTcuOTk2MDk0ICIvPgo8L3N2Zz4K" alt="Samaritans">
-  <h1>Rota wrapped</h1>
+  <h1>Our Rota Roundup</h1>
   <p class="intro">Builds the director group dashboard from two files saved from Three Rings. Everything happens inside this browser window.</p>
   <p class="privacy">Nothing is uploaded or sent anywhere. Close the tab and the data is gone.</p>
 
@@ -416,7 +417,6 @@ body.hide-names .anon-only{display:block}
 
 <div id="dashboard"></div>
 <div id="leaderDash" class="hidden"></div>
-<div id="boardDash" class="hidden"></div>
 <div id="officeDash" class="hidden"></div>
 <div id="trendsDash" class="hidden"></div>
 </main>
@@ -436,7 +436,7 @@ const CFG = {
   include: ["listening"],
   exclude: ["leader", "support", "training", "admin", "outreach", "meeting"],
   nightWords: ["overnight", "night"], nightMinHours: 5,
-  minDays: 14, watch: 0.5, inactiveDays: 30, recentReturn: 30,
+  minDays: 14, watch: 0.5, inactiveDays: 30, recentReturn: 30, trendDays: 28, nightMonths: 3, trainingDays: 183,
   // "doing a lot": any one of these puts someone on the list
   highPct: 2, highNightsPer4Weeks: 2, highNightsMin: 3, highWeek: 5, highLead: 4
 };
@@ -551,6 +551,39 @@ const countsAsListening = rota => CFG.rotaSet ? CFG.rotaSet.has(rota) : (!CFG.in
 const isKeyShift = sh => /\bkey\b/i.test(sh.rota || "");
 const isOvernight = sh => CFG.nightWords.some(k => k && norm(sh.rota).includes(k)) ||
   ((sh.hour >= 21 || sh.hour < 3) && sh.hrs >= CFG.nightMinHours);
+/* ---------- split overnights ----------
+   Some overnights are split into two short shifts on the same rota (00:00-03:00 and 03:00-06:00).
+   For a person, each half is half an overnight, and any two halves make one, on the same night or not.
+   For the branch, the two halves of a night are one overnight, open only if both halves were covered. */
+const isHalfNight = sh => isOvernight(sh) && sh.hrs < CFG.nightMinHours;
+const nightShare = sh => isHalfNight(sh) ? 0.5 : 1;
+const creditOf = sh => isOvernight(sh) ? CFG.nightHours * nightShare(sh) : CFG.dayHours;
+const nightOf = sh => sh.hour < 12 ? sh.day - 1 : sh.day;   // the evening a night belongs to
+const partsOf = sh => sh.parts || [sh];
+const wasClosed = sh => sh.parts ? !sh.whole || sh.parts.some(wasClosed)
+  : CLOSED ? CLOSED.has(sh.slot) : (!!sh.closed || sh.vols.filter(v => v.name || v.id).length < CFG.minPeople);
+const partCovered = sh => !!sh.parts && wasClosed(sh) && sh.parts.some(p => !wasClosed(p));
+const listenerHours = sh => partsOf(sh).reduce((n, p) => n + p.vols.filter(v => v.name || v.id).length * creditOf(p), 0);
+function joinHalves(shifts) {
+  const out = [], nights = new Map(), usual = new Map();
+  for (const s of shifts) {
+    if (!countsAsListening(s.rota) || !isOvernight(s)) { out.push(s); continue; }
+    if (!isHalfNight(s)) { out.push(s); const k = `${s.hour}|${s.hm}|${s.hrs}`; usual.set(k, (usual.get(k) || 0) + 1); continue; }
+    const k = `${norm(s.rota)}|${nightOf(s)}`;
+    if (!nights.has(k)) nights.set(k, []); nights.get(k).push(s);
+  }
+  const top = [...usual.entries()].sort((a, b) => b[1] - a[1])[0], u = top && top[0].split("|");
+  for (const parts of nights.values()) {
+    parts.sort((a, b) => a.ms - b.ms);
+    const starts = new Map(parts.map(p => [p.ms, p.hrs])), hrs = [...starts.values()].reduce((a, b) => a + b, 0);
+    const seen = new Set(), vols = parts.flatMap(p => p.vols).filter(v => { const id = v.id || norm(v.name); if (seen.has(id)) return false; seen.add(id); return true; });
+    // shown at the usual overnight time, and past only once the second half has started
+    out.push({...parts[0], parts, vols, whole: hrs >= CFG.nightMinHours, ms: parts[parts.length - 1].ms,
+      hour: u ? +u[0] : parts[0].hour, hm: u ? u[1] : parts[0].hm, hrs: u ? +u[2] : hrs});
+  }
+  return out;
+}
+const nightsText = n => n === 0.5 ? "half an overnight" : `${Math.floor(n)}${n % 1 ? "½" : ""} ${plural(n, "overnight", "overnights")}`;
 
 /* ---------- leave helpers ---------- */
 function leaveDays(periods, a, b) {
@@ -559,30 +592,97 @@ function leaveDays(periods, a, b) {
   return set.size;
 }
 
+/* ---------- who hasn't done an overnight in the last 3 months ----------
+   Leaves out anyone exempt, anyone on leave of absence at any point in those 3 months, and anyone who
+   started less than 3 months ago. Looks at every shift loaded, even before the report's start date. */
+function nightsOverdue(people, shifts, today, match) {
+  const [y, m, d] = parts(today), back = m > CFG.nightMonths ? [y, m - CFG.nightMonths] : [y - 1, m + 12 - CFG.nightMonths];
+  const from = Math.min(dn(back[0], back[1], d), dn(back[1] === 12 ? back[0] + 1 : back[0], back[1] % 12 + 1, 1) - 1);
+  const now = endMs(), byRow = new Map(people.map(v => [v.row, {v, done: [], next: null}]));
+  let first = Infinity;
+  for (const s of shifts) {
+    if (!countsAsListening(s.rota)) continue;
+    if (s.day < first) first = s.day;
+    if (!isOvernight(s)) continue;
+    for (const sv of s.vols) {
+      const o = match(sv), e = o && byRow.get(o.row); if (!e || (e.v.started && s.day < e.v.started)) continue;
+      if (s.ms < now) e.done.push({day: s.day, share: nightShare(s)});
+      else if (!e.next || s.day < e.next.day) e.next = {day: s.day, half: isHalfNight(s)};
+    }
+  }
+  const list = []; let leave = 0, recent = 0;
+  for (const {v, done, next} of byRow.values()) {
+    if (v.exempt) continue;
+    // any two halves make an overnight, done on the day of the second half
+    let n = 0, last = null;
+    for (const x of done.sort((a, b) => a.day - b.day)) { const was = Math.floor(n); n += x.share; if (Math.floor(n) > was) last = x.day; }
+    if (last != null && last >= from) continue;
+    if (v.onLeave || leaveDays(v.leave, from, today) > 0) { leave++; continue; }
+    if (v.started != null && v.started > from) { recent++; continue; }
+    list.push({name: v.name, last, next, half: n % 1 > 0});
+  }
+  list.sort((a, b) => (a.last ?? 0) - (b.last ?? 0) || a.name.localeCompare(b.name));
+  return {from, first, list, leave, recent, short: first > from};
+}
+function renderNoNights(x) {
+  if (!CFG.overnightEveryWeeks) return "";
+  const item = p => `<li><b>${esc(p.name)}</b><span>${p.last != null ? `Last one ${short(p.last)}` : `None since ${short(x.first)}`}${p.half ? " · one half done" : ""}${p.next ? ` · ${p.next.half ? "half " : ""}booked ${short(p.next.day)}` : ""}</span></li>`;
+  const none = x.list.filter(p => !p.next), booked = x.list.filter(p => p.next), n = x.list.length;
+  const left = [x.leave ? `${x.leave} who ${plural(x.leave, "has", "have")} been on leave of absence in that time` : "", x.recent ? `${x.recent} who started less than ${CFG.nightMonths} months ago` : ""].filter(Boolean).join(" and ");
+  return `<h3>${n ? `${n} ${plural(n, "person hasn't", "people haven't")} done an overnight in the last ${CFG.nightMonths} months` : `Everyone we'd expect to has done an overnight in the last ${CFG.nightMonths} months`}</h3>
+  <p class="sub">Since ${long(x.from)}. We'd hope for one every ${CFG.overnightEveryWeeks} weeks, so this allows some leeway.${left ? ` Not listed: ${left}.` : ""}</p>
+  ${x.short ? `<p class="caveat">The shifts loaded only go back to ${long(x.first)}, so an overnight before then won't show here.</p>` : ""}
+  ${none.length ? `<h4>Nothing booked (${none.length})</h4><ul class="slotlist">${none.map(item).join("")}</ul>` : ""}
+  ${booked.length ? `<h4>Already booked in (${booked.length})</h4><ul class="slotlist">${booked.map(item).join("")}</ul>` : ""}`;
+}
+
+/* ---------- is someone's contribution picking up or dropping off? ----------
+   Compares the last four weeks with the person's own pace before that, leave taken out of both.
+   A change has to be worth about one shift to count. An overnight only comes round every 8 weeks, so not
+   having done one lately isn't a drop by itself: the number of shifts has to be down too. */
+function trendOf(v, own, today) {
+  const from = today - CFG.trendDays, active = (a, b) => b > a ? Math.max(b - a - leaveDays(v.leave, a, b - 1), 0) : 0;
+  const rDays = active(Math.max(own, from), today), eDays = active(own, Math.min(from, today));
+  const sum = (test, k) => v.log.filter(test).reduce((n, x) => n + x[k], 0), late = x => x.day >= from, before = x => x.day < from;
+  const perDay = v.expHours / v.activeDays, rHours = sum(late, "hours"), eHours = sum(before, "hours");
+  const t = {shifts: sum(late, "visit"), recent: rDays && perDay ? rHours / (rDays * perDay) : null, was: eDays && perDay ? eHours / (eDays * perDay) : null};
+  if (rDays < CFG.minDays || eDays < CFG.minDays) return {...t, recent: rDays < CFG.minDays ? null : t.recent, dir: "unknown"};
+  const hours = rHours - eHours / eDays * rDays, visits = t.shifts - sum(before, "visit") / eDays * rDays;
+  const one = CFG.dayHours * 0.75;
+  t.dir = hours >= one ? "up" : hours <= -one && visits <= -0.75 ? "down" : "same";
+  return t;
+}
+
 /* ---------- the sums (mirrors rota_dashboard.py) ---------- */
 function analyse(people, shifts, ws, today, match) {
   const now = endMs();
   const copyByRow = new Map(people.map(v => [v.row, v]));
-  for (const v of people) Object.assign(v, {day: 0, overnight: 0, hours: 0, last: null, next: null, weeks: new Map()});
+  for (const v of people) Object.assign(v, {day: 0, overnight: 0, hours: 0, last: null, next: null, weeks: new Map(), visits: 0, halfNights: new Set(), log: []});
+  const joined = joinHalves(shifts);
   const weekly = new Map(); let totalDay = 0, totalNight = 0, totalHours = 0;
   const unmatched = new Map();
   for (const s of shifts) {
     if (!countsAsListening(s.rota) || s.day < ws) continue;
-    const night = isOvernight(s), credit = night ? CFG.nightHours : CFG.dayHours, past = s.ms < now;
-    let filled = false;
+    const night = isOvernight(s), credit = creditOf(s), past = s.ms < now;
     for (const sv of s.vols) {
       const o = match(sv), v = o ? copyByRow.get(o.row) : null;
       if (!v) { if (sv.name) unmatched.set(sv.name, (unmatched.get(sv.name) || 0) + 1); continue; }
       if (past) {
-        filled = true;
         if (v.started && s.day < v.started) continue;
-        v[night ? "overnight" : "day"]++; v.hours += credit; totalHours += credit;
-        const wk = s.day - weekdayOf(s.day); v.weeks.set(wk, (v.weeks.get(wk) || 0) + 1);
+        night ? v.overnight += nightShare(s) : v.day++; v.hours += credit; totalHours += credit;
+        // both halves of the same night are one shift when counting how often someone comes in
+        const half = isHalfNight(s) ? nightOf(s) : null, newVisit = half == null || !v.halfNights.has(half);
+        v.log.push({day: s.day, hours: credit, visit: newVisit ? 1 : 0});
+        if (newVisit) { const wk = s.day - weekdayOf(s.day); v.visits++; v.weeks.set(wk, (v.weeks.get(wk) || 0) + 1); }
+        if (half != null) v.halfNights.add(half);
         if (v.last == null || s.day > v.last) v.last = s.day;
       } else if (v.next == null || s.day < v.next) v.next = s.day;
     }
-    if (past && filled) {
-      night ? totalNight++ : totalDay++;
+  }
+  for (const s of joined) {
+    if (!countsAsListening(s.rota) || s.day < ws || s.ms >= now) continue;
+    if ((!s.parts || s.whole) && partsOf(s).every(p => p.vols.some(sv => { const o = match(sv); return o && copyByRow.has(o.row); }))) {
+      isOvernight(s) ? totalNight++ : totalDay++;
       const [y, m, d] = parts(s.day); const wd = (new Date(s.day * DAY).getUTCDay() + 6) % 7;
       weekly.set(s.day - wd, (weekly.get(s.day - wd) || 0) + 1);
     }
@@ -590,6 +690,7 @@ function analyse(people, shifts, ws, today, match) {
   const assessed = [], tooNew = [], onLeave = [], returned = [];
   for (const v of people) {
     const own = Math.max(ws, v.started ?? ws);
+    v.periodFrom = ws;
     v.leave = v.leave.map(([a, b]) => {
       if (a !== "est") return [a, b];
       v.leaveEstimated = true;
@@ -615,8 +716,9 @@ function analyse(people, shifts, ws, today, match) {
     v.expHours = weeks * CFG.dayShiftsPerWeek * CFG.dayHours +
       (v.exempt || !CFG.overnightEveryWeeks ? 0 : weeks / CFG.overnightEveryWeeks * CFG.nightHours);
     v.pct = v.expHours ? v.hours / v.expHours : 0;
+    v.trend = trendOf(v, own, today);
     // "doing a lot"
-    v.shiftsPerWeek = (v.day + v.overnight) / weeks;
+    v.shiftsPerWeek = v.visits / weeks;
     v.nightRate = v.overnight / (v.activeDays / 28);
     v.busiest = Math.max(0, ...v.weeks.values());
     v.highWhy = [];
@@ -627,14 +729,14 @@ function analyse(people, shifts, ws, today, match) {
   }
   // last month: every listening shift slot, filled or not
   const mStart = windowStart(today, ws);
-  const month = {start: mStart, day: {open: 0, closed: 0}, night: {open: 0, closed: 0}, key: {open: 0, closed: 0}, hours: 0, weeks: new Map()};
-  for (const s of shifts) {
+  const month = {start: mStart, day: {open: 0, closed: 0}, night: {open: 0, closed: 0}, key: {open: 0, closed: 0}, part: 0, hours: 0, weeks: new Map()};
+  for (const s of joined) {
     if (!countsAsListening(s.rota) || s.day < mStart || s.ms >= now) continue;
-    const night = isOvernight(s), filled = s.vols.filter(v => v.name || v.id).length;
-    const isClosed = CLOSED ? CLOSED.has(s.slot) : (!!s.closed || filled < CFG.minPeople);
+    const night = isOvernight(s), isClosed = wasClosed(s);
+    if (partCovered(s)) month.part++;
     month[night ? "night" : "day"][isClosed ? "closed" : "open"]++;
     if (isKeyShift(s)) month.key[isClosed ? "closed" : "open"]++;
-    month.hours += filled * (night ? CFG.nightHours : CFG.dayHours);
+    month.hours += listenerHours(s);
     const wk = s.day - (new Date(s.day * DAY).getUTCDay() + 6) % 7;
     if (!month.weeks.has(wk)) month.weeks.set(wk, {open: 0, closed: 0});
     month.weeks.get(wk)[isClosed ? "closed" : "open"]++;
@@ -644,13 +746,13 @@ function analyse(people, shifts, ws, today, match) {
   // hard-to-fill shifts: how often each day-and-time slot stayed open over the whole period.
   // An overnight starting after midnight is filed under the evening before (Friday night, not Saturday).
   const hardGrid = new Map(), hardTimes = new Map();
-  for (const s of shifts) {
+  for (const s of joined) {
     if (!countsAsListening(s.rota) || s.day < ws || s.ms >= now) continue;
     const early = s.hour < 5, wd = weekdayOf(early ? s.day - 1 : s.day), col = (early ? 24 + s.hour : s.hour) + s.hm.slice(2);
     const k = `${wd}|${col}`;
     if (!hardGrid.has(k)) hardGrid.set(k, {wd, col, hm: s.hm, night: isOvernight(s), key: 0, total: 0, open: 0});
     const g = hardGrid.get(k); g.total++; if (isKeyShift(s)) g.key++;
-    if (!(CLOSED ? CLOSED.has(s.slot) : (!!s.closed || s.vols.filter(v => v.name || v.id).length < CFG.minPeople))) g.open++;
+    if (!wasClosed(s)) g.open++;
     hardTimes.set(col, {hm: s.hm, night: g.night, hrs: s.hrs});
   }
   for (const g of hardGrid.values()) g.pct = g.total ? g.open / g.total : 0;
@@ -671,42 +773,60 @@ function analyse(people, shifts, ws, today, match) {
   const buckets = [["Under 25%", 0, .25], ["25–49%", .25, .5], ["50–74%", .5, .75], ["75–99%", .75, 1], ["100%+", 1, 99]];
   const dist = buckets.map(([l, lo, hi]) => [l, assessed.filter(v => v.pct >= lo && v.pct < hi).length]);
   const needNight = assessed.filter(v => !v.exempt);
+  const noNights = nightsOverdue(people, shifts, today, match);
   return {
     assessed, tooNew, dist, onLeave: onLeave.sort((a, b) => a.leaveFrom - b.leaveFrom),
     returned: returned.sort((a, b) => b.returned - a.returned),
-    watch: assessed.filter(v => v.pct < CFG.watch && !v.onLeave).sort((a, b) => a.pct - b.pct),
+    watch: assessed.filter(v => v.pct < CFG.watch && !v.onLeave).sort((a, b) => TREND_ORDER.indexOf(a.trend.dir) - TREND_ORDER.indexOf(b.trend.dir) || a.pct - b.pct),
+    offWatch: assessed.filter(v => v.pct >= CFG.watch && !v.onLeave && v.trend.dir !== "unknown" && v.trend.was < CFG.watch).sort((a, b) => a.name.localeCompare(b.name)),
     high: assessed.filter(v => v.highWhy.length && !v.onLeave),
     inactive: people.filter(v => !v.onLeave && v.activeGap >= CFG.inactiveDays).sort((a, b) => b.activeGap - a.activeGap),
     weekly: [...weekly.entries()].sort((a, b) => a[0] - b[0]),
     totalDay, totalNight, totalHours,
     meeting: assessed.filter(v => v.pct >= 1).length,
-    exemptCount: people.filter(v => v.exempt).length,
-    nightDone: needNight.filter(v => v.overnight > 0).length, nightPool: needNight.length,
+    exemptCount: people.filter(v => v.exempt).length, noNights,
+    nightDone: needNight.filter(v => v.overnight >= 1).length, nightPool: needNight.length,
     headcount: people.length, unmatched, month, hard, probOnly
   };
 }
 
 /* ---------- rendering (mirrors rota_dashboard.py) ---------- */
 const fmtDate = n => n == null ? "none since go-live" : short(n);
+const TREND_ORDER = ["down", "same", "up", "unknown"];
+const TREND = {down: ["↓", "Dropping off"], same: ["→", "About the same"], up: ["↑", "Picking up"], unknown: ["·", "Too soon to say"]};
+function trendSummary(r) {
+  const n = d => r.watch.filter(v => v.trend.dir === d).length;
+  if (!r.watch.length && !r.offWatch.length) return "";
+  const known = r.watch.some(v => v.trend.dir !== "unknown");
+  return (known ? `<div class="tsum">${TREND_ORDER.filter(d => d !== "unknown" || n(d)).map(d => `<div class="tr-${d}"><b><i>${TREND[d][0]}</i> ${n(d)}</b><span>${TREND[d][1]}</span></div>`).join("")}</div>
+  <p class="tnote">Comparing the last four weeks with each person's own pace before that.</p>` : "")
+    + (r.offWatch.length ? `<p class="toff"><b>Off this list in the last four weeks:</b> ${r.offWatch.map(v => esc(v.name)).join(", ")}.</p>` : "");
+}
 function personRows(list, kind, today) {
   if (!list.length) return `<p class="empty">${{watch: "Nobody is below the line. Worth saying thank you.",
     inactive: "Everyone not on leave has listened in the last month.",
     high: "Nobody stands out as doing a very heavy load.",
     leave: "Nobody is on leave of absence at the moment."}[kind]}</p>`;
-  const rows = list.map(v => {
+  const rows = list.map((v, i) => {
     const name = esc(v.name), tag = v.role === "Probationer" ? '<span class="tag">Probationer</span>' : "";
     const nxt = v.next != null ? `<span class="next">Booked ${short(v.next)}</span>` : '<span class="next none">Nothing booked</span>';
     if (kind === "watch") {
-      const night = v.exempt ? "" : ` · ${v.overnight} ${plural(v.overnight, "overnight", "overnights")}`;
+      const night = v.exempt ? "" : ` · ${nightsText(v.overnight)}`;
       const lv = v.leaveDays ? ` · ${v.leaveDays} days on leave taken out` : "";
-      return `<li><div class="who">${name}${tag}</div>
+      const from = v.started != null && v.started > v.periodFrom ? ` · counted from ${v.started !== v.mentoredEnd && !DEMO ? "join date, " : ""}${short(v.started)}`
+        : v.started == null && !DEMO ? " · no join or End of Mentor Training date in the Directory" : "";
+      const t = v.trend, p = x => Math.round(x * 100) + "%", known = t.dir !== "unknown", any = list.some(x => x.trend.dir !== "unknown");
+      const head = any && (!i || list[i - 1].trend.dir !== t.dir) ? `<li class="tgrp">${TREND[t.dir][0]} ${TREND[t.dir][1]}</li>` : "";
+      const trend = known ? `<div class="trend">${t.was >= CFG.watch ? "New to this list. " : ""}Last four weeks: <b>${t.shifts || "no"} ${plural(t.shifts, "shift", "shifts")}, ${p(t.recent)}</b> of contribution. Before that: ${p(t.was)}.</div>`
+        : t.recent != null && any ? `<div class="trend">Last four weeks: <b>${t.shifts || "no"} ${plural(t.shifts, "shift", "shifts")}, ${p(t.recent)}</b> of contribution. Too new to compare.</div>` : "";
+      return `${head}<li class="${any ? "tr-" + t.dir : ""}"><div class="who">${name}${tag}</div>
         <div class="bar"><span style="width:${Math.min(v.pct, 1) * 100}%"></span></div>
-        <div class="pct">${Math.round(v.pct * 100)}%</div>
-        <div class="meta">${Math.round(v.hours)} of ${Math.round(v.expHours)} hours · ${v.day} ${plural(v.day, "day shift", "day shifts")}${night}${lv} · last shift ${fmtDate(v.last)} ${nxt}</div></li>`;
+        <div class="pct">${Math.floor(v.pct * 100)}%</div>
+        <div class="meta">${Math.round(v.hours)} of ${Math.round(v.expHours)} hours · ${v.day} ${plural(v.day, "day shift", "day shifts")}${night}${lv}${from} · last shift ${fmtDate(v.last)} ${nxt}</div>${trend}</li>`;
     }
     if (kind === "high") {
       const lead = v.leadRate ? ` · also leads about ${v.leadRate.toFixed(1)} a week` : "";
-      const night = v.overnight ? ` · ${v.overnight} ${plural(v.overnight, "overnight", "overnights")} (about ${v.nightRate.toFixed(v.nightRate < 3 ? 1 : 0)} every 4 weeks)` : " · no overnights";
+      const night = v.overnight ? ` · ${nightsText(v.overnight)} (about ${v.nightRate.toFixed(v.nightRate < 3 ? 1 : 0)} every 4 weeks)` : " · no overnights";
       return `<li><div class="who">${name}${tag}<span class="why">${v.highWhy.map(esc).join(" · ")}</span></div>
         <div class="bar"><span style="width:${Math.min(v.pct / 3, 1) * 100}%"></span></div>
         <div class="pct">${Math.round(v.pct * 100)}%</div>
@@ -735,8 +855,7 @@ function renderProbOnly(list, ws, today) {
   const item = x => `<li><b>${WEEKDAYS[weekdayOf(x.day)].slice(0, 3)} ${short(x.day)}</b> ${x.hm}–${end(x.hm, x.hrs)} · ${esc(x.rota)}<span>${x.names.map(esc).join(" and ")}</span></li>`;
   const ahead = list.filter(x => x.future), past = list.filter(x => !x.future);
   if (!list.length) return `<section class="card prob-card prob-none">
-  <p class="kicker">Probationers on their own</p>
-  <p class="lead">No listening shift ${sinceText(ws)} or in the next four weeks has only probationers on it.</p>
+  <p><b>Probationers on their own:</b> none ${RANGE_TO == null ? "" : "from "}${sinceText(ws)}, and none in the next four weeks.</p>
 </section>`;
   return `<section class="card prob-card">
   <p class="kicker">Probationers on their own</p>
@@ -797,7 +916,7 @@ function render(r, ws, today, demo) {
 <section class="card cover">
   <img class="logo" src="${LOGO}" alt="Samaritans">
   <p class="kicker">${CFG.branch ? esc(CFG.branch) + " branch" : "Samaritans"} · director group</p>
-  <h1>Our rota,<br><span class="hl">wrapped.</span></h1>
+  <h1>Our rota<br><span class="hl">roundup.</span></h1>
   <p class="sub">${long(ws)} to ${long(lastDayShown(today))}</p>
   <div class="blob b-a"></div><div class="blob b-b"></div>
   <p class="scroll">Scroll ↓</p>
@@ -813,6 +932,7 @@ function render(r, ws, today, demo) {
   </div>
   ${stackBar("Day listening shifts", r.month.day)}
   ${stackBar("Overnights", r.month.night)}
+  ${r.month.part ? `<p class="caveat">${r.month.part} split ${plural(r.month.part, "overnight", "overnights")} had only one half covered, so ${plural(r.month.part, "it counts", "they count")} as closed.</p>` : ""}
   ${r.month.key.open + r.month.key.closed ? stackBar("Key shifts", r.month.key) : ""}
   <div class="key"><span><i class="k-open"></i>Open</span><span><i class="k-closed"></i>Closed</span></div>
   <div class="weekly stacked">${weeklyHtml}</div>
@@ -838,6 +958,7 @@ ${renderHard(r.hard, ws, today)}
   <p class="kicker">Below ${Math.round(CFG.watch * 100)}% of contribution</p>
   <h2>People we might check in with</h2>
   <p class="sub">A prompt for a supportive conversation, not a judgement. People currently on leave of absence are not included, and anyone who has had leave is measured only on the time they were available.</p>
+  ${trendSummary(r)}
   ${personRows(r.watch, "watch", today)}
 </section>
 <section class="card high-card">
@@ -864,12 +985,13 @@ ${renderHard(r.hard, ws, today)}
   <div class="big">${nightPct}%</div>
   <p class="lead">of volunteers who do overnights have done one ${RANGE_TO == null ? "since " + dayMonth(ws) : "between " + short(ws) + " and " + short(RANGE_TO)}</p>
   <div class="moon"></div>
-  <p class="sub">${r.exemptCount} ${plural(r.exemptCount, "volunteer is", "volunteers are")} exempt from overnights and measured on day shifts only. Names are not shown.</p>
+  <p class="sub">${r.exemptCount} ${plural(r.exemptCount, "volunteer is", "volunteers are")} exempt from overnights and measured on day shifts only. Two half overnights count as one.</p>
+  ${renderNoNights(r.noNights)}
 </section>
 <section class="card method">
   <h3>How the numbers work</h3>
-  <p>Each listening volunteer and probationer is expected to do ${CFG.dayShiftsPerWeek} listening ${plural(CFG.dayShiftsPerWeek, "shift", "shifts")} a week${CFG.overnightEveryWeeks ? ` and 1 overnight every ${CFG.overnightEveryWeeks} weeks` : ""}. Contribution is counted in hours: a day shift counts as ${CFG.dayHours} hours and an overnight as ${CFG.nightHours} hours, so the expectation works out at about ${weeklyHours.toFixed(2)} hours a week.${CFG.overnightEveryWeeks ? ` Volunteers exempt from overnights are expected to do ${CFG.dayShiftsPerWeek * CFG.dayHours} hours a week.` : ""}</p>
-  <p>The expectation runs from ${dayMonth(ws)}, or from someone's start date if later. Days on leave of absence are taken out, so nobody is expected to contribute while on leave. Only shifts that have already happened count; booked shifts show under "Booked". ${nT} ${plural(nT, "person has", "people have")} fewer than ${CFG.minDays} available days in the window and ${plural(nT, "is", "are")} not yet scored.</p>
+  <p>Each listening volunteer and probationer is expected to do ${CFG.dayShiftsPerWeek} listening ${plural(CFG.dayShiftsPerWeek, "shift", "shifts")} a week${CFG.overnightEveryWeeks ? ` and 1 overnight every ${CFG.overnightEveryWeeks} weeks` : ""}. Contribution is counted in hours: a day shift counts as ${CFG.dayHours} hours and an overnight as ${CFG.nightHours} hours${CFG.overnightEveryWeeks ? `. If an overnight is split in two, each half counts as ${CFG.nightHours / 2} hours, and any two halves make one overnight, even on different nights. The split night itself only counts as open if both halves were covered` : ""}. The expectation works out at about ${weeklyHours.toFixed(2)} hours a week.${CFG.overnightEveryWeeks ? ` Volunteers exempt from overnights are expected to do ${CFG.dayShiftsPerWeek * CFG.dayHours} hours a week.` : ""}</p>
+  <p>The expectation runs from ${dayMonth(ws)}, or from someone's End of Mentor Training date if that is later, when they become a probationer. For anyone who joined from another branch, their join date is used if it is later or if there is no End of Mentor Training date. Anyone who finished core training in the last 6 months and has no End of Mentor Training date is treated as still in training, so nothing is expected of them yet.${(() => { const t = PEOPLE.filter(p => p.inTraining && p.include); return t.length ? ` That applies to ${t.map(p => esc(p.name)).join(", ")}, who already ${plural(t.length, "has", "have")} a listening role: if they've finished their mentored shifts, add the date in Three Rings.` : ""; })()} Shifts before that date are not counted.${!DEMO && !PEOPLE.some(p => p.mentoredEnd != null) ? " <b>No End of Mentor Training dates were found in the Directory this time.</b>" : ""} Days on leave of absence are taken out, so nobody is expected to contribute while on leave. Only shifts that have already happened count; booked shifts show under "Booked". ${nT} ${plural(nT, "person has", "people have")} fewer than ${CFG.minDays} available days in the window and ${plural(nT, "is", "are")} not yet scored.</p>
   <p>Data from Three Rings, built ${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()} at ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}. This page contains volunteer names: keep it within the director group and do not forward or upload it.</p>
 </section>`;
 }
@@ -924,7 +1046,11 @@ const FIELDS = [
   ["rotaname", "Name as shown on the rota (optional)", /known as|samaritan name|rota name|preferred|nickname/],
   ["id", "Volunteer ID (optional)", /^(volunteer )?id$/],
   ["role", "Role(s) (optional)", /role/],
-  ["start", "Start date (optional)", /start/],
+  // contribution counts from End of Mentor Training, when someone becomes a probationer.
+  // People from other branches may not have that date, or may have an old one, so the later of it and their join date is used
+  ["mentored", "End of Mentor Training (contribution counts from here)", /\b(end|ends|ended|finish|finished|complete|completed|completion)\b.*\bmentor|\bmentor.*\b(end|ends|ended|finish|finished|complete|completed|completion)\b/],
+  ["core", "End of Core Development Training (optional)", /\bcore\b.*\btraining\b/],
+  ["start", "Join or start date (used if that is blank)", /^(?!.*mentor).*\b(start|started|join|joined|joining)\b/],
   ["exempt", "Excused from night shifts (optional)", /excused from night|excused|exempt|overnight|night shift/]
 ];
 
@@ -992,7 +1118,8 @@ function loadPeople(text) {
   $("peopleDrop").classList.add("ok");
   const maps = $("maps"); maps.innerHTML = ""; maps.classList.remove("hidden");
   for (const [key, label, re] of FIELDS) {
-    let guess = HEADERS.findIndex(h => re.test(h.toLowerCase()));
+    let guess = key === "start" ? HEADERS.findIndex(h => /\bjoin/i.test(h) && re.test(h.toLowerCase())) : -1;
+    if (guess < 0) guess = HEADERS.findIndex(h => re.test(h.toLowerCase()));
     if (guess < 0 && key === "name") guess = HEADERS.findIndex(h => /name/i.test(h));
     const opts = ['<option value="-1">(none)</option>'].concat(HEADERS.map((h, i) =>
       `<option value="${i}"${i === guess ? " selected" : ""}>${esc(h)}</option>`));
@@ -1004,6 +1131,10 @@ function loadPeople(text) {
 
 function col(key) { const s = document.querySelector(`#maps select[data-field="${key}"]`); return s ? +s.value : -1; }
 
+const laterOf = (a, b) => a == null ? b : b == null ? a : Math.max(a, b);
+// finished core training in the last 6 months but no End of Mentor Training date: still doing mentored shifts,
+// so nothing is expected yet. After 6 months the missing date is more likely an oversight and the join date is used.
+const stillTraining = (core, mentored) => core != null && mentored == null && core >= todayDn() - CFG.trainingDays;
 function buildPeople() {
   if (!PEOPLE_ROWS) return;
   const c = Object.fromEntries(FIELDS.map(([k]) => [k, col(k)]));
@@ -1017,9 +1148,11 @@ function buildPeople() {
       role: /probationer/i.test(role) ? "Probationer" : "Listening Volunteer",
       include: c.role >= 0 ? CFG.roles.some(x => norm(role).includes(x)) : true,
       raw: r, isLeader: false,
-      started: parseDay(get(r, "start")), exempt: truthy(get(r, "exempt")),
+      started: laterOf(parseDay(get(r, "mentored")), parseDay(get(r, "start"))), mentoredEnd: parseDay(get(r, "mentored")), joined: parseDay(get(r, "start")), exempt: truthy(get(r, "exempt")),
       leaveFrom: null, leaveTo: null, leave: [], reportLeave: []
     };
+    p.inTraining = stillTraining(parseDay(get(r, "core")), p.mentoredEnd);
+    if (p.inTraining) p.started = todayDn() + 1;
     splitName(p, stripSymbols(get(r, "name")), stripSymbols(get(r, "surname")));
     return p;
   }).filter(p => p.name).sort((a, b) => a.name.localeCompare(b.name));
@@ -1070,7 +1203,10 @@ function loadRoles(text) {
 }
 function applyRoles() {
   if (!ROLES) return;
-  const lre = leaderRoleRe(), match = makeMatcher(PEOPLE), seen = new Set();
+  // the role itself, if anyone holds it by that exact name, so "Former Shift Leader" and the like don't count
+  const lname = norm(CFG.leaderRole || "leader").replace(/s$/, ""), isExact = r => norm(r).replace(/s$/, "") === lname;
+  const exact = [...ROLES.values()].some(e => [...e.roles.keys()].some(isExact)), lre = exact ? {test: isExact} : leaderRoleRe();
+  const match = makeMatcher(PEOPLE), seen = new Set();
   let added = 0;
   for (const [key, e] of ROLES) {
     let p = PEOPLE.length ? match({id: e.id, name: e.name}) : null;
@@ -1078,6 +1214,7 @@ function applyRoles() {
       p = {row: 100000 + PEOPLE.length, id: e.id, name: cleanName(e.name), rotaName: "", num: numKey(e.name), raw: [],
         role: "Listening Volunteer", include: false, isLeader: false, started: null, exempt: false,
         onLeave: false, leaveFrom: null, leaveTo: null, leave: [], reportLeave: []};
+      p.notInDirectory = !!PEOPLE_ROWS;   // holds a role but has no Directory record: they've left, or the names don't match
       splitName(p, cleanName(e.name), ""); PEOPLE.push(p); added++;
     }
     if (e.id) p.id = e.id;
@@ -1257,7 +1394,7 @@ function build() {
   const st = $("buildStatus");
   if (!SHIFTS.length || !PEOPLE.length) { st.className = "status err"; st.textContent = "Load the shifts file and either the Directory or the roles report first, or try the made-up data."; return; }
   const people = PEOPLE.filter(p => p.include && p.name).map(p => ({
-    row: p.row, id: p.id, name: p.name, role: p.role, exempt: p.exempt, started: p.started,
+    row: p.row, id: p.id, name: p.name, role: p.role, exempt: p.exempt, started: p.started, mentoredEnd: p.mentoredEnd,
     leave: [...(p.leaveFrom != null ? [[p.leaveFrom, p.leaveTo]] : []), ...(p.reportLeave || []),
             ...(p.onLeave && p.leaveFrom == null && !p.reportLeave.some(([a, b]) => b == null || b >= todayDn()) ? [["est", p.leaveTo]] : [])]
   }));
@@ -1281,7 +1418,6 @@ function build() {
   r.high.sort((a, b) => b.highWhy.length - a.highWhy.length || b.pct - a.pct);
   $("dashboard").innerHTML = render(r, ws, today, DEMO);
   $("leaderDash").innerHTML = renderLeaders(lr, ws, today, DEMO);
-  $("boardDash").innerHTML = renderBoard(analyseBoard(SHIFTS, today, ws), today);
   { const notes = $("trendsDash").querySelector(".notes"), kept = notes ? notes.innerHTML : "";
     $("trendsDash").innerHTML = renderTrends(analyseTrends(people, SHIFTS, ws, today, makeMatcher(PEOPLE)), ws, today);
     if (kept) $("trendsDash").querySelector(".notes").innerHTML = kept; }
@@ -1304,6 +1440,9 @@ function leavePeriods(p) {
   return out;
 }
 
+// a current leader has the leader role now and, when the Directory is loaded, a record in it
+const isCurrentLeader = p => !!p && p.isLeader && !p.notInDirectory;
+
 function analyseLeaders(people, shifts, ws, today, match) {
   const now = endMs(), realNow = Date.now(), realToday = todayDn(), mStart = windowStart(today, ws);
   const lead = shifts.filter(s => isLeaderRota(s.rota) && s.day >= ws);
@@ -1313,7 +1452,9 @@ function analyseLeaders(people, shifts, ws, today, match) {
     if (!stats.has(p.row)) stats.set(p.row, {p, slots: 0, hours: 0, nights: 0, last: null, next: null, both: 0, listenHours: 0, recent: 0});
     return stats.get(p.row);
   };
-  people.filter(p => p.isLeader).forEach(ensure);
+  // if nobody at all has the role, the role name is probably wrong: show everyone who led, and say so
+  const noRole = !people.some(isCurrentLeader), current = p => noRole || isCurrentLeader(p);
+  people.filter(isCurrentLeader).forEach(ensure);
 
   const month = {led: 0, unled: 0, hours: 0, start: mStart};
   let ledHours = 0;
@@ -1325,7 +1466,7 @@ function analyseLeaders(people, shifts, ws, today, match) {
       const key = `${weekdayOf(s.day)}|${s.hm}`;
       if (!grid.has(key)) grid.set(key, {total: 0, led: 0, people: new Set()});
       const g = grid.get(key); g.total++; if (led) { g.led++; ledHours += s.hrs; }
-      for (const v of s.vols) g.people.add(norm(v.name) || v.id);
+      for (const p of who) if (current(p)) g.people.add(p.row);
       if (s.day >= mStart) {
         // a listening shift never runs without a leader: an unfilled leader slot means the shift closed
         led ? month.led++ : month.unled++;
@@ -1336,6 +1477,7 @@ function analyseLeaders(people, shifts, ws, today, match) {
         st.slots++; st.hours += s.hrs; if (s.hour < 6) st.nights++;
         if (s.day >= mStart) st.recent++;
         if (st.last == null || s.day > st.last) st.last = s.day;
+        if (st.first == null || s.day < st.first) st.first = s.day;
         if (listen.some(l => overlaps(s, l) && l.vols.some(v => match(v) === p))) st.both++;
       }
     } else if (s.ms >= realNow && s.day <= realToday + 28) {
@@ -1346,15 +1488,16 @@ function analyseLeaders(people, shifts, ws, today, match) {
   // listening hours for the same people
   for (const l of listen) {
     if (l.ms >= now || l.day < ws) continue;
-    const credit = isOvernight(l) ? CFG.nightHours : CFG.dayHours;
+    const credit = creditOf(l);
     for (const v of l.vols) { const p = match(v); if (p && stats.has(p.row)) stats.get(p.row).listenHours += credit; }
   }
 
-  const list = [...stats.values()];
+  const everyone = [...stats.values()], list = everyone.filter(st => current(st.p));
   const seen = new Map(); for (const st of list) seen.set(norm(st.p.name), (seen.get(norm(st.p.name)) || 0) + 1);
   for (const st of list) st.label = st.p.name + (seen.get(norm(st.p.name)) > 1 && st.p.num ? ` (${st.p.num})` : "");
   for (const st of list) {
-    const p = st.p, own = Math.max(ws, p.started ?? ws, p.leaderSince ?? ws), days = today - own;
+    // the role can be added to someone's record after they began leading, so count from whichever came first
+    const p = st.p, own = Math.min(Math.max(ws, p.started ?? ws, p.leaderSince ?? ws), st.first ?? Infinity), days = today - own;
     const periods = leavePeriods(p).map(([a, b]) => [a === "est" ? Math.min((st.last ?? own) + 1, today) : a, b]);
     const off = days > 0 ? leaveDays(periods, own, today - 1) : 0;
     st.activeDays = Math.max(days - off, 0);
@@ -1363,7 +1506,6 @@ function analyseLeaders(people, shifts, ws, today, match) {
     st.listenRate = st.activeDays >= CFG.minDays ? st.listenHours / (st.activeDays / 7) : null;
     const ref = st.last ?? own, gap = today - ref;
     st.gap = Math.max(gap - (gap > 0 ? leaveDays(periods, ref + 1, today) : 0), 0);
-    st.notInRole = !p.isLeader;
   }
   const window = today - ws, quietAfter = Math.min(CFG.quietDays, window);
   const active = list.filter(st => !st.onLeave);
@@ -1381,9 +1523,9 @@ function analyseLeaders(people, shifts, ws, today, match) {
     dist: bands.map(([l, lo, hi]) => [l, scored.filter(st => st.rate >= lo && st.rate < hi).length]),
     slotsPerWeek, activeCount: active.length,
     needed: active.length ? slotsPerWeek / active.length : 0,
-    delivered: active.length ? (month.led * 7 / Math.max(today - mStart, 1)) / active.length : 0,
+    delivered: active.length ? (active.reduce((n, st) => n + st.recent, 0) * 7 / Math.max(today - mStart, 1)) / active.length : 0,
     bothTotal: list.reduce((n, st) => n + st.both, 0),
-    notInRole: list.filter(st => st.notInRole && st.slots)
+    noRole, left: noRole ? [] : people.filter(p => p.isLeader && p.notInDirectory)
   };
 }
 
@@ -1392,7 +1534,7 @@ function leaderRows(list, today) {
   return `<ul class="people leaders">${list.map(st => {
     const p = st.p, r = st.rate;
     const nxt = st.next != null ? `<span class="next">Booked ${short(st.next)}</span>` : '<span class="next none">Nothing booked</span>';
-    const tags = (st.onLeave ? '<span class="tag">On leave</span>' : "") + (st.notInRole ? `<span class="tag">Not in ${esc(CFG.leaderRole)} role</span>` : "");
+    const tags = (st.onLeave ? '<span class="tag">On leave</span>' : "");
     const meta = [`${st.slots} ${plural(st.slots, "slot", "slots")} led`, st.nights ? `${st.nights} ${plural(st.nights, "night", "nights")}` : "",
       `last led ${st.last != null ? short(st.last) : "not since go-live"}`,
       st.listenRate != null ? `listening ${st.listenRate.toFixed(1)} hours a week` : "",
@@ -1405,7 +1547,6 @@ function leaderRows(list, today) {
 }
 
 function renderLeaders(lr, ws, today, demo) {
-  const m = lr.month, tot = m.led + m.unled, ledPct = tot ? Math.round(100 * m.led / tot) : 0;
   const times = [...lr.slotHours.keys()].sort();
   const end = hm => { const [h, mi] = hm.split(":").map(Number), e = (h + (lr.slotHours.get(hm) || 3)) % 24; return `${String(e).padStart(2, "0")}:${String(mi).padStart(2, "0")}`; };
   const cell = g => {
@@ -1417,11 +1558,6 @@ function renderLeaders(lr, ws, today, demo) {
   const gridHtml = `<table class="heat"><tr><th></th>${times.map(t => `<th>${t}<br><small>to ${end(t)}</small></th>`).join("")}</tr>${
     WEEKDAYS.map((d, i) => `<tr><th>${d.slice(0, 3)}</th>${times.map(t => cell(lr.grid.get(`${i}|${t}`))).join("")}</tr>`).join("")}</table>`;
   const thin = [...lr.grid.values()].filter(g => g.total && g.people.size <= 2).length;
-
-  const byDay = new Map(); for (const g of lr.gaps) { if (!byDay.has(g.day)) byDay.set(g.day, []); byDay.get(g.day).push(g.hm); }
-  const gapHtml = lr.gaps.length ? `<ul class="slotlist">${[...byDay.entries()].map(([d, hs]) =>
-    `<li><b>${WEEKDAYS[weekdayOf(d)].slice(0, 3)} ${short(d)}</b> ${hs.map(h => `${h}–${end(h)}`).join(", ")}</li>`).join("")}</ul>`
-    : '<p class="empty">Every leader slot in the next four weeks is filled.</p>';
 
   const maxb = Math.max(1, ...lr.dist.map(d => d[1]));
   const distHtml = lr.dist.map(([l, c], i) => `<div class="col"><div class="count">${c}</div>
@@ -1436,32 +1572,15 @@ function renderLeaders(lr, ws, today, demo) {
 <section class="card cover">
   <img class="logo" src="${LOGO}" alt="Samaritans">
   <p class="kicker">${CFG.branch ? esc(CFG.branch) + " branch" : "Samaritans"} · leaders</p>
-  <h1>Our leaders,<br><span class="hl">wrapped.</span></h1>
+  <h1>Our leaders’<br><span class="hl">roundup.</span></h1>
   <p class="sub">${long(ws)} to ${long(lastDayShown(today))}</p>
   <div class="blob b-a"></div><div class="blob b-b"></div>
   <p class="scroll">Scroll ↓</p>
 </section>
-<section class="card numbers">
-  <p class="kicker">${SinceText(ws, dayMonth)}</p>
-  <div class="big">${Math.round(lr.ledHours).toLocaleString("en-GB")}</div>
-  <p class="lead">hours of shift leading, from ${lr.leadersWhoLed} ${plural(lr.leadersWhoLed, "leader", "leaders")}</p>
-  <h3>${recent(m.start, today).kick} · ${short(m.start)} to ${short(today - 1)}</h3>
-  <div class="trio">
-    <div class="t-open"><b>${Math.round(m.hours).toLocaleString("en-GB")}</b><span>hours led</span></div>
-    <div class="t-open"><b>${m.led}</b><span>slots led (${ledPct}%)</span></div>
-    <div class="t-closed"><b>${m.unled}</b><span>slots left unfilled</span></div>
-  </div>
-  <p class="axis">Listening shifts don't go ahead without a leader, so an unfilled leader slot means the listening shift alongside it was closed.</p>
-</section>
-<section class="card watch-card">
-  <p class="kicker">Next four weeks</p>
-  <h2>${lr.gaps.length} leader ${plural(lr.gaps.length, "slot", "slots")} still to fill</h2>
-  ${gapHtml}
-</section>
 <section class="card heat-card">
   <p class="kicker">Where cover is thin · ${sinceText(ws, dayMonth)}</p>
   <h2>How many different leaders cover each slot</h2>
-  <p class="sub">The big number is how many different people have led that slot. The colour shows how often it had a leader. ${thin} ${plural(thin, "slot depends", "slots depend")} on two people or fewer (outlined): those are the ones a holiday or a resignation would hit first.</p>
+  <p class="sub">The big number is how many of our current leaders have led that slot.${[...lr.grid.values()].some(g => g.total && !g.people.size) ? " A 0 means nobody who leads now has covered it in this period." : ""} The colour shows how often it had a leader. ${thin} ${plural(thin, "slot depends", "slots depend")} on two people or fewer (outlined): those are the ones a holiday or a resignation would hit first.</p>
   <div class="heatwrap">${gridHtml}</div>
   ${(today - ws) < 84 ? `<p class="caveat">Only ${Math.round((today - ws) / 7)} weeks of data, so each square rests on a handful of shifts. More slots will look thin now than in a few months' time.</p>` : ""}
   <div class="key"><span><i class="hm4"></i>Always led</span><span><i class="hm3"></i>90% or more</span><span><i class="hm2"></i>70–89%</span><span><i class="hm1"></i>Under 70%</span></div>
@@ -1479,7 +1598,7 @@ function renderLeaders(lr, ws, today, demo) {
 </section>
 <section class="card load-card">
   <p class="kicker">How the load is shared</p>
-  <h2>The busiest five leaders carried <span class="hl2">${lr.top5Share}%</span> of slots led</h2>
+  <h2>The busiest five leaders carried <span class="hl2">${lr.top5Share}%</span> of slots led by current leaders</h2>
   <div class="dist">${distHtml}</div>
   <p class="axis">Leaders by how often they lead, measured on the time they were available (leave taken out). Leading is in addition to listening contribution.${CFG.leaderExpect ? ` In the list below, the dark line on each bar marks the informal expectation of ${CFG.leaderExpect} a week.` : ""}</p>
   <div class="named">${leaderRows(lr.list, today)}</div>
@@ -1494,80 +1613,16 @@ function renderLeaders(lr, ws, today, demo) {
 </section>
 <section class="card method">
   <h3>How the numbers work</h3>
-  <p>Leader slots are shifts on rotas with "${CFG.leaderWords.join('", "')}" in the name. A slot counts as led if anyone was signed up to it. Listeners on duty without a leader means a leader slot was empty while a listening shift overlapping it went ahead. Listening shifts that were closed are not counted, because nobody was listening.</p>
-  <p>Each leader's rate is slots led per week, measured from ${dayMonth(ws)} or their start date if later, with any leave of absence taken out. Leading does not count towards listening contribution.${CFG.leaderExpect ? ` The informal expectation is ${CFG.leaderExpect} ${plural(CFG.leaderExpect, "slot", "slots")} a week.` : ""} Leaders are people with the ${esc(CFG.leaderRole)} role in the Directory${lr.notInRole.length ? `, plus ${lr.notInRole.length} ${plural(lr.notInRole.length, "person", "people")} who led without that role` : ""}.${lr.bothTotal ? ` On ${lr.bothTotal} ${plural(lr.bothTotal, "occasion", "occasions")} a leader was also on a listening shift at the same time.` : ""}</p>
+  <p>Leader slots are shifts on rotas with "${CFG.leaderWords.join('", "')}" in the name. A slot counts as led if anyone was signed up to it. Listening shifts don't go ahead without a leader, so an unfilled leader slot means the listening shift alongside it was closed. How often a slot was led counts everyone who led it at the time, including people who have since stopped leading or left.</p>
+  <p>Each leader's rate is slots led per week, measured from ${dayMonth(ws)} or from when they were given the role or first led, if that is later, with any leave of absence taken out. Leading does not count towards listening contribution.${CFG.leaderExpect ? ` The informal expectation is ${CFG.leaderExpect} ${plural(CFG.leaderExpect, "slot", "slots")} a week.` : ""} ${lr.noRole ? `<b>Nobody was found with the ${esc(CFG.leaderRole)} role, so everyone who has led is shown.</b>` : `Only people with the ${esc(CFG.leaderRole)} role in Three Rings now are included. Anyone who has left or stopped leading is not.`}${lr.left.length ? ` <span class="named">Left out because they have the role but no Directory record: ${lr.left.map(p => esc(p.name)).join(", ")}.</span>` : ""}${lr.bothTotal ? ` On ${lr.bothTotal} ${plural(lr.bothTotal, "occasion", "occasions")} a leader was also on a listening shift at the same time.` : ""}</p>
   <p>Data from Three Rings, built ${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}. Keep within the leader of leaders and the director group.</p>
-</section>`;
-}
-
-/* ---------- noticeboard view: no names, no individual figures ---------- */
-function analyseBoard(shifts, today, ws) {
-  const now = endMs(), realNow = Date.now(), mStart = windowStart(today, ws ?? today - 30), ahead = todayDn() + 14;
-  const isClosed = s => CLOSED ? CLOSED.has(s.slot) : (!!s.closed || s.vols.length < CFG.minPeople);
-  const past = shifts.filter(s => countsAsListening(s.rota) && s.day >= mStart && s.ms < now);
-  let hours = 0, open = 0, nightsOpen = 0, nights = 0, keys = 0, keysOpen = 0;
-  const people = new Set();
-  for (const s of past) {
-    const night = isOvernight(s);
-    if (night) nights++;
-    const key = isKeyShift(s); if (key) keys++;
-    // hours and people match the main dashboard: everyone who turned up counts
-    hours += s.vols.length * (night ? CFG.nightHours : CFG.dayHours);
-    for (const v of s.vols) if (v.id || v.name) people.add(v.id || norm(v.name));
-    if (isClosed(s)) continue;
-    open++; if (night) nightsOpen++; if (key) keysOpen++;
-  }
-  // listening shifts in the next fortnight that still need people
-  const needs = shifts.filter(s => countsAsListening(s.rota) && s.ms >= realNow && s.day <= ahead
-      && !(CLOSED && CLOSED.has(s.slot)) && s.vols.length < CFG.minPeople)
-    .map(s => ({day: s.day, hour: s.hour, hrs: s.hrs, night: isOvernight(s), key: isKeyShift(s), rota: s.rota, more: CFG.minPeople - s.vols.length}))
-    .sort((a, b) => a.day - b.day || a.hour - b.hour);
-  const leaderGaps = shifts.filter(s => isLeaderRota(s.rota) && s.ms >= realNow && s.day <= ahead && !s.vols.length).length;
-  return {mStart, hours, open, total: past.length, nights, nightsOpen, keys, keysOpen, people: people.size, needs, leaderGaps,
-    pct: past.length ? Math.round(100 * open / past.length) : 0};
-}
-
-function renderBoard(b, today) {
-  const hm = h => `${String(h % 24).padStart(2, "0")}:00`;
-  const byDay = new Map();
-  for (const n of b.needs) { if (!byDay.has(n.day)) byDay.set(n.day, []); byDay.get(n.day).push(n); }
-  const days = [...byDay.entries()];
-  const shown = days.slice(0, 10), hidden = days.slice(10).reduce((c, [, l]) => c + l.length, 0);
-  const needHtml = shown.length ? `<ul class="bd-needs">${shown.map(([d, l]) =>
-      `<li><b>${WEEKDAYS[weekdayOf(d)].slice(0, 3)} ${short(d)}</b>${l.map(n =>
-        `<span class="${n.night || n.key ? "bd-night" : ""}">${hm(n.hour)}–${hm(n.hour + Math.round(n.hrs))}${n.key ? " key shift" : n.night ? " overnight" : ""} · needs ${n.more} more</span>`).join("")}</li>`).join("")}</ul>
-      ${hidden ? `<p class="bd-more">…and ${hidden} more after that.</p>` : ""}`
-    : `<p class="bd-full">Every listening shift in the next fortnight is covered. Thank you!</p>`;
-  const [, m] = parts(today - 1);
-  return `
-<section class="board">
-  <header class="bd-head">
-    <img src="${LOGO}" alt="Samaritans">
-    <div><p class="bd-kicker">${CFG.branch ? esc(CFG.branch) + " branch" : "Our branch"} · ${short(b.mStart)} to ${short(today - 1)}</p>
-    <h1>Thank you.<br><span>Here's what we gave together.</span></h1></div>
-  </header>
-  <div class="bd-tiles${b.keys ? " bd-five" : ""}">
-    <div class="bd-t bd-green"><b>${Math.round(b.hours).toLocaleString("en-GB")}</b><span>hours of listening</span></div>
-    <div class="bd-t bd-teal"><b>${b.open}</b><span>listening shifts covered</span></div>
-    <div class="bd-t bd-navy"><b>${b.nightsOpen}</b><span>overnights covered</span></div>
-    ${b.keys ? `<div class="bd-t bd-yellow"><b>${b.keysOpen}<small> of ${b.keys}</small></b><span>key shifts kept open</span></div>` : ""}
-    <div class="bd-t bd-pale"><b>${b.people}</b><span>volunteers listened</span></div>
-  </div>
-  <p class="bd-line">We kept <b>${b.pct}%</b> of our listening shifts open ${recent(b.mStart, today).phrase}, including ${b.nightsOpen} of ${b.nights} overnights${b.keys ? ` and ${Math.round(100 * b.keysOpen / b.keys)}% of our key shifts` : ""}.</p>
-  <div class="bd-ask">
-    <h2>Can you help? Shifts that still need listeners</h2>
-    <p class="bd-sub">The next two weeks, from ${short(todayDn())} to ${short(todayDn() + 14)}.</p>
-    ${needHtml}
-    ${b.leaderGaps ? `<p class="bd-lead">Shift leaders: <b>${b.leaderGaps}</b> leader ${plural(b.leaderGaps, "slot", "slots")} in the same fortnight still need a leader.</p>` : ""}
-  </div>
-  <footer class="bd-foot">Sign up in Three Rings, or speak to a rota secretary. Every shift you give helps someone through a difficult time.</footer>
 </section>`;
 }
 
 /* ---------- office board: celebratory listeners summary, no names ---------- */
 function analyseOffice(r, shifts, today) {
   const now = endMs(), mStart = r.month.start;
-  const isClosed = s => CLOSED ? CLOSED.has(s.slot) : (!!s.closed || s.vols.length < CFG.minPeople);
+  const isClosed = wasClosed, joined = joinHalves(shifts);
   const keys = [
     ["Key shifts", s => isKeyShift(s)],
     ["Overnights", s => isOvernight(s)],
@@ -1575,15 +1630,17 @@ function analyseOffice(r, shifts, today) {
     ["Early mornings", s => !isOvernight(s) && s.hour < 10],
     ["Evenings", s => !isOvernight(s) && s.hour >= 18]
   ].map(([label, test]) => {
-    const list = shifts.filter(s => countsAsListening(s.rota) && s.day >= mStart && s.ms < now && test(s));
+    const list = joined.filter(s => countsAsListening(s.rota) && s.day >= mStart && s.ms < now && test(s));
     const open = list.filter(s => !isClosed(s)).length;
     return {label, open, total: list.length, pct: list.length ? Math.round(100 * open / list.length) : null};
   }).filter(k => k.total);
   const weeks = r.month.weeks.map(([wk, c]) => ({wk, ...c, pct: c.open + c.closed ? c.open / (c.open + c.closed) : 0}));
   const best = weeks.filter(w => w.wk >= mStart && w.wk + 7 <= today).reduce((a, w) => !a || w.pct > a.pct ? w : a, null);
-  const n = r.assessed.length, nearly = r.assessed.filter(v => v.pct >= .75 && v.pct < 1).length;
-  return {keys, weeks, best, n, meeting: r.meeting, nearly,
-    meetPct: n ? Math.round(100 * r.meeting / n) : 0,
+  // everyone who took a listening shift in the period, and everyone who joined; nothing about anyone's contribution
+  const ws = parseDay(CFG.periodStart), listened = new Set();
+  for (const s of shifts) if (countsAsListening(s.rota) && s.day >= ws && s.ms < now) for (const v of s.vols) if (v.id || v.name) listened.add(v.id || norm(v.name));
+  const welcomed = PEOPLE.filter(p => !p.notInDirectory && p.joined != null && p.joined >= ws && p.joined < Math.max(today, RANGE_TO == null ? today + 1 : today)).length;
+  return {keys, weeks, best, listened: listened.size, welcomed,
     nightPct: r.nightPool ? Math.round(100 * r.nightDone / r.nightPool) : 0,
     shiftsSince: r.totalDay + r.totalNight, nightsSince: r.totalNight, hoursSince: r.totalHours};
 }
@@ -1610,8 +1667,8 @@ function renderOffice(o, r, ws, today) {
     <div class="bd-t bd-navy"><b>${fmt(o.nightsSince)}</b><span>overnights through the small hours</span></div>
   </div>
   <div class="of-row">
-    <div class="of-card of-petrol">${ring(o.meetPct, "#84BD00")}
-      <div><h2>${o.meeting} of ${o.n} volunteers</h2><p>are meeting their listening contribution${o.nearly ? `, and another <b>${o.nearly}</b> are three-quarters of the way there` : ""}.</p></div></div>
+    <div class="of-card of-petrol"><b class="of-num">${o.listened}</b>
+      <div><h2>of us gave our time</h2><p>${plural(o.listened, "One person has", "That's how many people have")} taken a listening shift ${RANGE_TO == null ? "since " + short(ws) : "between " + short(ws) + " and " + short(RANGE_TO)}.${o.welcomed ? ` We've also welcomed <b>${o.welcomed}</b> new ${plural(o.welcomed, "person", "people")} to the branch.` : ""}</p></div></div>
     <div class="of-card of-teal">${ring(o.nightPct, "#FECB4E")}
       <div><h2>${o.nightPct}% of us</h2><p>have done an overnight ${RANGE_TO == null ? "since " + short(ws) : "between " + short(ws) + " and " + short(RANGE_TO)}${r.exemptCount ? " (not counting anyone excused from nights)" : ""}.</p></div></div>
   </div>
@@ -1635,7 +1692,7 @@ function renderOffice(o, r, ws, today) {
 /* ---------- trends: the longer view for the director group ---------- */
 function analyseTrends(people, shifts, ws, today, match) {
   const now = endMs();
-  const isClosed = s => CLOSED ? CLOSED.has(s.slot) : (!!s.closed || s.vols.filter(v => v.name || v.id).length < CFG.minPeople);
+  const isClosed = wasClosed;
   // calendar months in the period; a month with under a week in it is left out
   // a stub of under a week at the start (go-live on the 31st) is folded into the next month
   const months = []; let carry = null;
@@ -1646,11 +1703,11 @@ function analyseTrends(people, shifts, ws, today, match) {
     if (!months.length && b === next && next - a < 7) { carry = a; continue; }
     if (b - a >= 7) months.push({y, m, a, b, partial: b < next, label: MONTHS[m - 1].slice(0, 3),
       listen: 0, open: 0, nights: 0, nightsOpen: 0, keys: 0, keysOpen: 0, hours: 0, active: new Map(),
-      lead: 0, led: 0, leaders: new Map(), starters: 0, quiet: 0, onLeave: 0, probs: 0, slots: new Map()});
+      lead: 0, led: 0, leaders: new Map(), starters: 0, newProbs: 0, quiet: 0, onLeave: 0, probs: 0, slots: new Map()});
   }
   const monthOf = d => months.find(x => d >= x.a && d < x.b);
   const lastDays = new Map();
-  for (const s of shifts) {
+  for (const s of joinHalves(shifts)) {
     if (s.ms >= now) continue;
     const mo = monthOf(s.day);
     if (countsAsListening(s.rota)) {
@@ -1662,9 +1719,9 @@ function analyseTrends(people, shifts, ws, today, match) {
       if (key) { mo.keys++; if (!shut) mo.keysOpen++; }
       for (const sv of s.vols) {
         const o = match(sv); if (!o) continue;
-        mo.hours += night ? CFG.nightHours : CFG.dayHours;
         mo.active.set(o.row, (mo.active.get(o.row) || 0) + 1);
       }
+      for (const p of partsOf(s)) mo.hours += p.vols.filter(sv => match(sv)).length * creditOf(p);
       const early = s.hour < 5, wd = weekdayOf(early ? s.day - 1 : s.day), col = (early ? 24 + s.hour : s.hour) + s.hm.slice(2);
       const k = `${wd}|${col}`, sl = mo.slots.get(k) || {total: 0, open: 0, wd, hm: s.hm, night}; sl.total++; if (!shut) sl.open++; mo.slots.set(k, sl);
     } else if (isLeaderRota(s.rota) && mo) {
@@ -1675,7 +1732,6 @@ function analyseTrends(people, shifts, ws, today, match) {
   const byRow = new Map(PEOPLE.map(p => [p.row, p]));
   const onLeaveOn = (p, d) => (p.leave || []).some(([a, b]) => a !== "est" && a <= d && (b == null || b >= d));
   for (const p of people) {
-    const mo = p.started != null ? monthOf(p.started) : null; if (mo) mo.starters++;
     // went quiet: a listening shift followed by 30+ days with nothing, not on leave
     const days = [...new Set(lastDays.get(p.row) || [])].sort((a, b) => a - b);
     days.forEach((d, i) => {
@@ -1684,6 +1740,15 @@ function analyseTrends(people, shifts, ws, today, match) {
     });
     for (const m of months) if (onLeaveOn(p, m.b - 1)) m.onLeave++;
   }
+  // new starters: everyone in the Directory by join date, whatever their role, because people still in
+  // mentor training aren't probationers yet. Becoming a probationer is counted separately.
+  for (const p of PEOPLE) {
+    if (p.notInDirectory) continue;
+    const j = p.joined != null ? monthOf(p.joined) : null, e = p.mentoredEnd != null ? monthOf(p.mentoredEnd) : null;
+    if (j) j.starters++;
+    if (e) e.newProbs++;
+  }
+  const hasJoined = PEOPLE.some(p => p.joined != null), hasMentored = PEOPLE.some(p => p.mentoredEnd != null);
   for (const m of months) {
     const pct = (a, b) => b ? a / b : null;
     m.openPct = pct(m.open, m.listen); m.nightPct = pct(m.nightsOpen, m.nights); m.keyPct = pct(m.keysOpen, m.keys); m.ledPct = pct(m.led, m.lead);
@@ -1705,7 +1770,7 @@ function analyseTrends(people, shifts, ws, today, match) {
     const seen = g.cells.filter(Boolean).map(c => c.open / c.total);
     g.always = seen.length >= 2 && seen.every(p => p < 0.75);
   }
-  return {months, gaps, full: months.filter(m => !m.partial).length};
+  return {months, gaps, hasJoined, hasMentored, full: months.filter(m => !m.partial).length};
 }
 
 function lineChart(months, get, {pct = true, fmt, note} = {}) {
@@ -1772,10 +1837,10 @@ function renderTrends(t, ws, today) {
     ${tile("Active listeners", "People who listened at least once", m => m.activeCount, {pct: false})}
     ${tile("Listening hours given", "Hours on listening shifts", m => m.hours, {pct: false})}
   </div>
-  ${table([["Active listeners", m => m.activeCount], ["of them probationers", m => m.probs], ["New starters", m => m.starters],
+  ${table([["Active listeners", m => m.activeCount], ["of them probationers", m => m.probs], ["New starters", m => t.hasJoined ? m.starters : "–"], ["Finished mentor training", m => t.hasMentored ? m.newProbs : "–"],
     ["Went quiet", m => m.partial && m.b > today - CFG.inactiveDays ? `${m.quiet}<small> so far</small>` : m.quiet], ["On leave at month end", m => m.partial ? "–" : m.onLeave],
     ["Shifts per active listener", m => m.activeCount ? ([...m.active.values()].reduce((a, b) => a + b, 0) / m.activeCount).toFixed(1) : "–"]])}
-  <p class="caveat">New starters come from the start date in the Directory, so they only show when the Directory is loaded. Probationers are counted by their role today.</p>
+  <p class="caveat">New starters are everyone in the Directory who joined that month, whatever their role, including transfers from other branches and people still in mentor training. People who have since left aren't counted. A dash means no dates were found. Probationers are counted by their role today.</p>
 </section>
 <section class="card heat-card trends-gaps">
   <p class="kicker">Persistent gaps</p>
@@ -1814,7 +1879,7 @@ function sample() {
     const started = style === "new" ? today - 5 - Math.floor(rnd() * 15) : null;
     const p = {row: i, id: String(1000 + i), name, role: rnd() < .14 ? "Probationer" : "Listening Volunteer",
       include: true, exempt: rnd() < .09, started, leaveFrom: null, leaveTo: null, leave: [], reportLeave: [],
-      isLeader: i % 4 === 0, num: String(1000 + i)};
+      isLeader: i % 4 === 0, num: String(1000 + i), joined: started, mentoredEnd: null};
     people.push(p);
     const stop = style === "lapsed" ? today - 32 - Math.floor(rnd() * 20) : today + 28;
     const rate = {steady: .95, keen: 1, patchy: .45, lapsed: .8, new: .9}[style];
@@ -1886,15 +1951,15 @@ setupDrop("leaveDrop", "leaveFile", files => readFiles([files[0]], t => loadLeav
 setupDrop("peopleDrop", "peopleFile", files => { DEMO = false; readFiles([files[0]], t => loadPeople(t[0])); });
 $("buildBtn").addEventListener("click", build);
 $("sampleBtn").addEventListener("click", sample);
-$("backBtn").addEventListener("click", () => { RANGE_TO = null; VIEW = "listen"; $("dashboard").innerHTML = ""; $("leaderDash").innerHTML = ""; $("boardDash").innerHTML = ""; $("officeDash").innerHTML = ""; $("trendsDash").innerHTML = ""; $("setup").classList.remove("hidden"); $("toolbar").classList.add("hidden"); DEMO = false; });
+$("backBtn").addEventListener("click", () => { RANGE_TO = null; VIEW = "listen"; $("dashboard").innerHTML = ""; $("leaderDash").innerHTML = ""; $("officeDash").innerHTML = ""; $("trendsDash").innerHTML = ""; $("setup").classList.remove("hidden"); $("toolbar").classList.add("hidden"); DEMO = false; });
 $("printBtn").addEventListener("click", () => window.print());
 let VIEW = "listen";
 function showView(v) {
   VIEW = v;
   $("dashboard").classList.toggle("hidden", v !== "listen"); $("leaderDash").classList.toggle("hidden", v !== "lead");
-  $("boardDash").classList.toggle("hidden", v !== "board"); $("officeDash").classList.toggle("hidden", v !== "office"); $("trendsDash").classList.toggle("hidden", v !== "trends");
-  document.body.classList.toggle("board-mode", v === "board" || v === "office");
-  $("tabListen").classList.toggle("on", v === "listen"); $("tabLead").classList.toggle("on", v === "lead"); $("tabBoard").classList.toggle("on", v === "board"); $("tabOffice").classList.toggle("on", v === "office"); $("tabTrends").classList.toggle("on", v === "trends");
+  $("officeDash").classList.toggle("hidden", v !== "office"); $("trendsDash").classList.toggle("hidden", v !== "trends");
+  document.body.classList.toggle("board-mode", v === "office");
+  $("tabListen").classList.toggle("on", v === "listen"); $("tabLead").classList.toggle("on", v === "lead"); $("tabOffice").classList.toggle("on", v === "office"); $("tabTrends").classList.toggle("on", v === "trends");
   $("namesBtn").classList.toggle("hidden", v !== "lead"); window.scrollTo(0, 0);
 }
 $("tabListen").addEventListener("click", () => showView("listen"));
@@ -1908,7 +1973,6 @@ $("rangeForm").addEventListener("submit", e => {
   const y = window.scrollY; build(); window.scrollTo(0, y);
 });
 $("tabLead").addEventListener("click", () => showView("lead"));
-$("tabBoard").addEventListener("click", () => showView("board"));
 $("tabTrends").addEventListener("click", () => showView("trends"));
 $("tabOffice").addEventListener("click", () => showView("office"));
 $("namesBtn").addEventListener("click", () => {
@@ -1916,7 +1980,7 @@ $("namesBtn").addEventListener("click", () => {
   $("namesBtn").textContent = hide ? "Show leader names" : "Hide leader names";
 });
 
-/* ---------- data from the Rota Wrapped button ----------
+/* ---------- data from the Our Rota Roundup button ----------
    The button runs inside Three Rings with the user's own login, fetches the reports,
    and passes them to this page in memory. Nothing is stored or sent anywhere else. */
 const THREE_RINGS = "https://www.3r.org.uk";
